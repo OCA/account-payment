@@ -1,13 +1,11 @@
-# Translation of OpenERP Server.
+# Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* invoicing_voucher_killer
+#	* account_voucher_killer
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenERP Server 7.0\n"
+"Project-Id-Version: Odoo Server 8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-01-21 12:00+0000\n"
-"PO-Revision-Date: 2014-01-21 12:00+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,18 +13,14 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: invoicing_voucher_killer
-#: view:account.invoice:0
-msgid "Pay"
-msgstr ""
-
-#. module: invoicing_voucher_killer
-#: model:res.groups,name:invoicing_voucher_killer.invoice_voucher_user
+#. module: account_voucher_killer
+#: model:res.groups,name:account_voucher_killer.invoice_voucher_user
 msgid "Use voucher in Invoices"
 msgstr ""
 
-#. module: invoicing_voucher_killer
-#: view:account.invoice:0
-msgid "Register Payment"
+#. module: account_voucher_killer
+#: view:account.invoice:account_voucher_killer.invoice_voucher_group
+#: view:account.invoice:account_voucher_killer.invoice_voucher_group_supp_inv
+msgid "account_voucher_killer.invoice_voucher_user"
 msgstr ""
 
