@@ -5,12 +5,11 @@
 {
     "name": "Accounting Payment Access",
     "summary": "Prevent the usage of payments from invoices",
-    "version": "15.0.1.1.0",
-    "category": "Accounting & Finance",
+    "version": "16.0.1.0.0",
+    "category": "Accounting/Accounting",
     "author": "Camptocamp,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/account-payment",
     "license": "AGPL-3",
     "depends": ["account"],
     "data": ["security/invoice_data.xml", "view/invoice_view.xml"],
-    "installable": True,
 }
