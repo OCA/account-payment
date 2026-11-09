@@ -4,24 +4,35 @@
 <templates xml:space="preserve">
 
     <t t-inherit="account.AccountPaymentField" t-inherit-mode="extension">
-        <xpath
-            expr="//a[@class='js_payment_info fa fa-info-circle']"
-            position="attributes"
-        >
+        <xpath expr="//a[hasclass('js_payment_info')]" position="attributes">
+            <attribute name="data-icon" />
             <attribute
-                name="t-attf-class"
-            >js_payment_info fa fa-#{line.returned and 'warning' or 'info-circle'}</attribute>
+                name="t-att-data-icon"
+            >line.returned and 'warning' or 'info'</attribute>
             <attribute name="title">Payment Info</attribute>
         </xpath>
 
         <xpath
-            expr="//i[@class='o_field_widget text-start o_payment_label']"
-            position="replace"
+            expr="//i[hasclass('o_payment_label')]/t[@t-if='line.is_refund']"
+            position="attributes"
         >
-            <i class="o_field_widget text-start o_payment_label">
-                <t t-esc="line.returned and 'Returned on ' or 'Paid on '" />
-                <t t-esc="line.date" />
-            </i>
+            <attribute name="t-if" />
+            <attribute name="t-elif">line.is_refund</attribute>
+        </xpath>
+        <xpath
+            expr="//i[hasclass('o_payment_label')]/t[@t-elif='line.is_refund']"
+            position="before"
+        >
+            <t t-if="line.returned">Returned on </t>
+        </xpath>
+    </t>
+
+    <t t-inherit="account.AccountPaymentPopOver" t-inherit-mode="extension">
+        <xpath
+            expr="//button[hasclass('js_unreconcile_payment')]"
+            position="attributes"
+        >
+            <attribute name="t-if">this.props.can_unreconcile !== false</attribute>
         </xpath>
     </t>
 </templates>

@@ -4,21 +4,22 @@
 # Copyright 2014 Markus Schneider <markus.schneider@initos.com>
 # Copyright 2016-2023 Tecnativa - Carlos Dauden
 # Copyright 2017 Tecnativa - Luis M. Ontalba
+# Copyright 2025 ACSONE SA/NV - Hughes Damry
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Command
 
 
 class PaymentReturn(models.Model):
     _name = "payment.return"
-    _inherit = ["mail.thread"]
+    _inherit = "mail.thread"
     _description = "Payment return"
     _order = "date DESC, id DESC"
 
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         required=True,
         default=lambda self: self.env.company,
     )
@@ -69,40 +70,10 @@ class PaymentReturn(models.Model):
 
     @api.constrains("line_ids")
     def _check_duplicate_move_line(self):
-        def append_error(error_line):
-            error_list.append(
-                self.env._(
-                    "Payment Line: %(move_names)s (%(partner_name)s) "
-                    "in Payment Return: %(return_name)s",
-                    move_names=", ".join(error_line.mapped("move_line_ids.name")),
-                    partner_name=error_line.partner_id.name,
-                    return_name=error_line.return_id.name,
-                )
-            )
-
-        error_list = []
-        all_move_lines = self.env["account.move.line"]
-        for line in self.mapped("line_ids"):
-            for move_line in line.move_line_ids:
-                if move_line in all_move_lines:
-                    append_error(line)
-                all_move_lines |= move_line
-        if (not error_list) and all_move_lines:
-            duplicate_lines = self.env["payment.return.line"].search(
-                [
-                    ("move_line_ids", "in", all_move_lines.ids),
-                    ("return_id.state", "=", "done"),
-                ]
-            )
-            if duplicate_lines:
-                for line in duplicate_lines:
-                    append_error(line)
-        if error_list:
-            raise ValidationError(
-                self.env._(
-                    "Payment reference must be unique\n%s", "\n".join(error_list)
-                )
-            )
+        used_move_line_ids = set()
+        for line in self.line_ids:
+            line._check_matching_move_lines(line.move_line_ids, used_move_line_ids)
+            used_move_line_ids.update(line.move_line_ids.ids)
 
     @api.depends("line_ids.amount")
     def _compute_total_amount(self):
@@ -138,11 +109,14 @@ class PaymentReturn(models.Model):
         self._check_can_unlink()
         return super().unlink()
 
+    def _get_lines_to_match(self):
+        """Return the lines eligible for automatic matching."""
+        return self.mapped("line_ids").filtered(
+            lambda x: (not x.move_line_ids) and x.reference
+        )
+
     def button_match(self):
-        self.mapped("line_ids").filtered(
-            lambda x: ((not x.move_line_ids) and x.reference)
-        )._find_match()
-        self._check_duplicate_move_line()
+        self._get_lines_to_match()._find_match()
 
     def _prepare_return_move_vals(self):
         """Prepare the values for the journal entry created from the return.
@@ -179,7 +153,6 @@ class PaymentReturn(models.Model):
             raise UserError(
                 self.env._("You must input all moves references in the payment return.")
             )
-        invoices = self.env["account.move"]
         AccountMoveLine = self.env["account.move.line"]
         move = self.env["account.move"].create(self._prepare_return_move_vals())
         total_amount = 0.0
@@ -197,7 +170,6 @@ class PaymentReturn(models.Model):
                 invoice_amls = payment_aml.matched_debit_ids.mapped("debit_move_id")
                 invoice_amls._payment_returned(return_line)
                 all_move_lines |= payment_aml
-                invoices |= invoice_amls.mapped("move_id")
                 payment_aml.remove_move_reconcile()
                 to_reconcile_aml_list.append(
                     {
@@ -228,6 +200,11 @@ class PaymentReturn(models.Model):
                     ]
                 }
             )
+            # Keep the remaining amount of a partial return reconciled with
+            # the invoice while retaining the returned part's traceability.
+            payment_aml = to_reconcile_aml_dic["payment_aml"]
+            if not payment_aml.company_currency_id.is_zero(payment_aml.amount_residual):
+                (payment_aml | to_reconcile_aml_dic["invoice_amls"]).reconcile()
         self.write({"state": "done", "move_id": move.id})
         return True
 
@@ -302,16 +279,6 @@ class PaymentReturnLine(models.Model):
         for line in self:
             line.amount = sum(line.move_line_ids.mapped("credit"))
 
-    def _get_partner_from_move(self):
-        for line in self.filtered(lambda x: not x.partner_id):
-            partners = line.move_line_ids.mapped("partner_id")
-            if len(partners) > 1:
-                raise UserError(
-                    self.env._("All payments must be owned by the same partner")
-                )
-            line.partner_id = partners[:1].id
-            line.partner_name = partners[:1].name
-
     @api.onchange("move_line_ids")
     def _onchange_move_line(self):
         self._compute_amount()
@@ -323,89 +290,172 @@ class PaymentReturnLine(models.Model):
             self.expense_account = journal.default_expense_account_id
             self.expense_partner_id = journal.default_expense_partner_id
 
-    def match_invoice(self):
-        for line in self:
-            domain = line.partner_id and [("partner_id", "=", line.partner_id.id)] or []
-            domain += [("name", "=", line.reference), ("move_type", "=", "out_invoice")]
-            invoice = self.env["account.move"].search(domain)
-            if invoice:
-                invoice_line_ids = invoice.line_ids.filtered(
-                    lambda line: line.account_id.account_type == "asset_receivable"
-                )
-                payment_lines = invoice_line_ids.mapped(
-                    "matched_debit_ids.debit_move_id"
-                )
-                payment_lines |= invoice_line_ids.mapped(
-                    "matched_credit_ids.credit_move_id"
-                )
-                if payment_lines:
-                    # Get last payment if several payments
-                    line.move_line_ids = payment_lines[-1].ids
-                    if not line.concept:
-                        line.concept = self.env._(
-                            "Invoice: %s",
-                            invoice.name,
-                        )
+    def _get_matching_move_lines_base_domain(
+        self, amount_field="credit", account_type="asset_receivable"
+    ):
+        """Build the payment filters shared by every matching strategy."""
+        self.ensure_one()
+        domain = (
+            fields.Domain("company_id", "=", self.return_id.company_id.id)
+            & fields.Domain("account_id.account_type", "=", account_type)
+            & fields.Domain(amount_field, ">", 0.0)
+            & fields.Domain("move_id.exchange_diff_partial_ids", "=", False)
+        )
+        if self.partner_id:
+            domain &= fields.Domain("partner_id", "=", self.partner_id.id)
+        return domain
 
-    def match_move_lines(self):
-        for line in self:
-            domain = line.partner_id and [("partner_id", "=", line.partner_id.id)] or []
-            if line.return_id.journal_id:
-                domain += [
-                    ("credit", ">", 0.0),
-                    ("move_id.move_type", "=", "entry"),
-                ]
-            domain.extend(
-                [
-                    ("account_id.account_type", "=", "asset_receivable"),
-                    ("reconciled", "=", True),
-                    "|",
-                    ("name", "=", line.reference),
-                    ("ref", "=", line.reference),
-                ]
+    def _get_matching_move_lines_domain(
+        self, amount_field="credit", account_type="asset_receivable"
+    ):
+        """Build the reference lookup domain."""
+        return self._get_matching_move_lines_base_domain(
+            amount_field=amount_field, account_type=account_type
+        ) & (
+            fields.Domain("move_id.ref", "=", self.reference)
+            | fields.Domain("move_id.payment_reference", "=", self.reference)
+        )
+
+    def _get_matching_invoices_domain(self):
+        """Find the posted customer invoice named by the reference."""
+        self.ensure_one()
+        domain = (
+            fields.Domain("company_id", "=", self.return_id.company_id.id)
+            & fields.Domain("name", "=", self.reference)
+            & fields.Domain("state", "=", "posted")
+            & fields.Domain("move_type", "=", "out_invoice")
+        )
+        if self.partner_id:
+            domain &= fields.Domain("partner_id", "=", self.partner_id.id)
+        return domain
+
+    def _get_matching_invoice_payment_lines_domain(self):
+        """Find payment entries reconciled with the referenced invoice."""
+        self.ensure_one()
+        base_domain = self._get_matching_move_lines_base_domain()
+        entry_domain = fields.Domain("move_id.move_type", "=", "entry") & fields.Domain(
+            "move_id.state", "=", "posted"
+        )
+        invoices = self.env["account.move"].search(self._get_matching_invoices_domain())
+        payment_lines = self.env["account.move.line"]
+        for invoice in invoices:
+            for partial_info in invoice._get_all_reconciled_invoice_partials():
+                if not partial_info["is_exchange"]:
+                    payment_lines |= partial_info["aml"]
+        return base_domain & entry_domain & fields.Domain("id", "in", payment_lines.ids)
+
+    def _get_matching_entry_lines_domain(self):
+        """Find payment lines by the journal entry name."""
+        self.ensure_one()
+        return (
+            self._get_matching_move_lines_base_domain()
+            & fields.Domain("move_id.move_type", "=", "entry")
+            & fields.Domain("move_id.state", "=", "posted")
+            & fields.Domain("move_id.name", "=", self.reference)
+        )
+
+    def _get_matching_line_name_domain(self):
+        """Keep the reconciled journal item label lookup available in 19.0."""
+        self.ensure_one()
+        return (
+            self._get_matching_move_lines_base_domain()
+            & fields.Domain("move_id.move_type", "=", "entry")
+            & fields.Domain("reconciled", "=", True)
+            & fields.Domain("name", "=", self.reference)
+        )
+
+    def _get_matching_strategies(self):
+        """Return domain builders in priority order, without evaluating them."""
+        self.ensure_one()
+        return (
+            self._get_matching_move_lines_domain,
+            self._get_matching_invoice_payment_lines_domain,
+            self._get_matching_line_name_domain,
+            self._get_matching_entry_lines_domain,
+        )
+
+    def _get_matching_move_lines(self):
+        """Use the first matching strategy with candidates, even if ambiguous."""
+        self.ensure_one()
+        move_lines = self.env["account.move.line"]
+        if not self.reference:
+            return move_lines
+        for get_domain in self._get_matching_strategies():
+            candidates = move_lines.search(get_domain())
+            if candidates:
+                return candidates
+        return move_lines
+
+    def _check_matching_move_lines(self, move_lines, used_move_line_ids):
+        """Validate one allocation against preceding lines and confirmed returns."""
+        self.ensure_one()
+        if not move_lines:
+            return
+        if used_move_line_ids.intersection(move_lines.ids) or self.search_count(
+            [
+                ("move_line_ids", "in", move_lines.ids),
+                ("return_id.state", "=", "done"),
+            ],
+            limit=1,
+        ):
+            raise ValidationError(
+                self.env._(
+                    "Payment reference must be unique\n"
+                    "Payment Line: %(move_names)s (%(partner_name)s) "
+                    "in Payment Return: %(return_name)s",
+                    move_names=", ".join(move_lines.mapped("name")),
+                    partner_name=self.partner_id.name
+                    or ", ".join(move_lines.partner_id.mapped("name")),
+                    return_name=self.return_id.name,
+                )
             )
-            move_lines = self.env["account.move.line"].search(domain)
-            if move_lines:
-                line.move_line_ids = move_lines.ids
-                if not line.concept:
-                    line.concept = self.env._(
-                        "Move lines: %(move_names)s",
-                        move_names=", ".join(move_lines.mapped("name")),
-                    )
 
-    def match_move(self):
-        for line in self:
-            domain = line.partner_id and [("partner_id", "=", line.partner_id.id)] or []
-            domain += [("name", "=", line.reference), ("move_type", "=", "entry")]
-            move = self.env["account.move"].search(domain)
-            if move:
-                line.move_line_ids = move.line_ids.filtered(
-                    lambda aml: (
-                        aml.account_type == "asset_receivable" and aml.reconciled
-                    )
-                ).ids
-                if not line.concept:
-                    line.concept = self.env._(
-                        "Move: %(move_ref)s",
-                        move_ref=move.ref or "",
-                    )
+    def _prepare_match_vals(self, move_lines):
+        """Prepare the values to apply to one matched return line."""
+        self.ensure_one()
+        if not self.partner_id and len(move_lines.partner_id) > 1:
+            raise UserError(
+                self.env._("All payments must be owned by the same partner")
+            )
+        values = {"move_line_ids": [Command.set(move_lines.ids)]}
+        if not self.concept:
+            values["concept"] = self.env._(
+                "Move lines: %(move_names)s",
+                move_names=", ".join(move_lines.mapped("name")),
+            )
+        if not self.partner_id:
+            partner = move_lines.partner_id[:1]
+            values.update(partner_id=partner.id, partner_name=partner.name)
+        if not self.amount:
+            values["amount"] = sum(move_lines.mapped("credit"))
+        return values
+
+    def _apply_match_vals(self, values_by_line):
+        """Apply the prepared values after all matches have been validated."""
+        for line, values in values_by_line.items():
+            line.write(values)
 
     def _find_match(self):
-        # we filter again to remove all ready matched lines in inheritance
-        lines2match = self.filtered(lambda x: ((not x.move_line_ids) and x.reference))
-        lines2match.match_invoice()
+        """Resolve the supplied lines and apply their pending values centrally."""
+        values_by_line = {}
+        lines = self.filtered(lambda line: not line.move_line_ids)
+        for line in self - lines:
+            values_by_line[line] = line._prepare_match_vals(line.move_line_ids)
+        used_move_line_ids = set((self.return_id.line_ids - lines).move_line_ids.ids)
+        for line in lines:
+            move_lines = line._get_matching_move_lines()
+            if len(move_lines) != 1:
+                continue
+            line._check_matching_move_lines(move_lines, used_move_line_ids)
+            used_move_line_ids.update(move_lines.ids)
+            values_by_line[line] = line._prepare_match_vals(move_lines)
 
-        lines2match = lines2match.filtered(
-            lambda x: ((not x.move_line_ids) and x.reference)
-        )
-        lines2match.match_move_lines()
+        self._apply_match_vals(values_by_line)
 
-        lines2match = lines2match.filtered(
-            lambda x: ((not x.move_line_ids) and x.reference)
-        )
-        lines2match.match_move()
-        self._get_partner_from_move()
-        self.filtered(lambda x: not x.amount)._compute_amount()
+    def _prepare_invoice_returned_vals(self):
+        """Allow extensions to notify each invoice using its own return line."""
+        self.ensure_one()
+        return self.return_id._prepare_invoice_returned_vals()
 
     def _prepare_return_move_line_vals(self, move):
         self.ensure_one()
@@ -421,10 +471,6 @@ class PaymentReturnLine(models.Model):
             "journal_id": self.return_id.journal_id.id,
             "move_id": move.id,
         }
-
-    def _prepare_invoice_returned_vals(self):
-        res = self.return_id._prepare_invoice_returned_vals()
-        return res
 
     def _prepare_expense_lines_vals(self, move):
         self.ensure_one()
