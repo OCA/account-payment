@@ -13,6 +13,13 @@ class TestAccountPaymentPromissoryNote(TransactionCase):
         self.company = self.env.user.company_id
         self.default_journal_cash = self.env["account.journal"].search(
             [("company_id", "=", self.company.id), ("type", "=", "cash")], limit=1
+        ) or self.env["account.journal"].create(
+            {
+                "name": "Cash Test",
+                "type": "cash",
+                "code": "TCSH",
+                "company_id": self.company.id,
+            }
         )
         self.inbound_payment_method_line = (
             self.default_journal_cash.inbound_payment_method_line_ids[0]
@@ -35,7 +42,7 @@ class TestAccountPaymentPromissoryNote(TransactionCase):
                     }
                 )
             )
-        partner = self.env.ref("base.partner_demo")
+        partner = self.env["res.partner"].create({"name": "Test Partner"})
         self.invoice_1 = self.env["account.move"].create(
             {
                 "company_id": self.company.id,

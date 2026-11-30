@@ -3,9 +3,9 @@
 
 {
     "name": "Account Payment Promissory Note",
-    "version": "18.0.1.0.2",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
-    "author": "Tecnativa," "Odoo Community Association (OCA)",
+    "author": "Tecnativa,Odoo Community Association (OCA)",
     "category": "Invoicing Management",
     "website": "https://github.com/OCA/account-payment",
     "depends": ["account"],
