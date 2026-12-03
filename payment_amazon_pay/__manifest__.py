@@ -1,6 +1,6 @@
 {
     "name": "Amazon Pay",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Accounting/Payment Providers",
     "summary": "Amazon Pay payment provider for Odoo",
     "license": "AGPL-3",
