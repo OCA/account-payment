@@ -134,6 +134,12 @@ msgid "Amazon Pay: the payment does not match this order."
 msgstr ""
 
 #. module: payment_amazon_pay
+#. odoo-python
+#: code:addons/payment_amazon_pay/controllers/main.py:0
+msgid "Amazon Pay: transaction not found."
+msgstr ""
+
+#. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_checkout_language
 msgid "Checkout Language"
 msgstr ""
