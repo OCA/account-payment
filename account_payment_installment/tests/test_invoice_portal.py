@@ -111,6 +111,27 @@ class TestInvoicePortal(AccountPaymentCommon, PaymentHttpCommon):
         )
         self.assertEqual(interest.credit, 120.0)
 
+    def test_interest_of_the_provider_on_top_of_the_one_of_the_company(self):
+        """A provider that adds its own interest to what the payer pays (the
+        total charged is above the amount): the invoice is settled by the amount
+        of the transaction, the interest of the company goes to its account and
+        what the provider charged is only recorded."""
+        self.enable_post_process_patcher = False
+        tx = self._pay(installments=12)
+        self.assertEqual(tx.amount, 1320.0)
+        tx.amount_charged = 1500.0
+        tx._set_done()
+        tx._post_process()
+        payment = tx.payment_id
+        self.assertEqual(payment.amount, 1320.0)
+        self.assertEqual(payment.amount_charged, 1500.0)
+        self.assertEqual(payment.installment_interest_charged_by, "merchant")
+        self.assertEqual(self.invoice.amount_residual, 0.0)
+        interest = payment.move_id.line_ids.filtered(
+            lambda line: line.account_id == self.interest_account
+        )
+        self.assertEqual(interest.credit, 120.0)
+
     @mute_logger("odoo.http")
     def test_partial_payment_cannot_take_the_interest(self):
         with self.assertRaises(JsonRpcException):
