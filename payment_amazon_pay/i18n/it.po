@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-23 15:46+0000\n"
+"PO-Revision-Date: 2026-12-04 22:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -146,7 +146,7 @@ msgstr "Amazon Pay: il pagamento non corrisponde a questo ordine."
 #. odoo-python
 #: code:addons/payment_amazon_pay/controllers/main.py:0
 msgid "Amazon Pay: transaction not found."
-msgstr ""
+msgstr "Amazon Pay: transizione non trovata."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_checkout_language
