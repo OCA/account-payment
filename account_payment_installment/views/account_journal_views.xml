@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_account_journal_form" model="ir.ui.view">
+        <field name="name">account.journal.form - account_payment_installment</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form" />
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page
+                    string="Card Installments"
+                    name="installments"
+                    invisible="type not in ('bank', 'cash', 'credit')"
+                >
+                    <field name="installment_plan_ids" />
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
