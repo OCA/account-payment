@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2016 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3). -->
+<templates xml:space="preserve">
+
+    <t t-inherit="account.AccountPaymentField" t-inherit-mode="extension">
+        <xpath expr="//a[hasclass('js_payment_info')]" position="attributes">
+            <attribute name="data-icon" />
+            <attribute
+                name="t-att-data-icon"
+            >line.returned and 'warning' or 'info'</attribute>
+            <attribute name="title">Payment Info</attribute>
+        </xpath>
+
+        <xpath
+            expr="//i[hasclass('o_payment_label')]/t[@t-if='line.is_refund']"
+            position="attributes"
+        >
+            <attribute name="t-if" />
+            <attribute name="t-elif">line.is_refund</attribute>
+        </xpath>
+        <xpath
+            expr="//i[hasclass('o_payment_label')]/t[@t-elif='line.is_refund']"
+            position="before"
+        >
+            <t t-if="line.returned">Returned on </t>
+        </xpath>
+    </t>
+
+    <t t-inherit="account.AccountPaymentPopOver" t-inherit-mode="extension">
+        <xpath
+            expr="//button[hasclass('js_unreconcile_payment')]"
+            position="attributes"
+        >
+            <attribute name="t-if">this.props.can_unreconcile !== false</attribute>
+        </xpath>
+    </t>
+</templates>
