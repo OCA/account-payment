@@ -4,10 +4,8 @@
 
 {
     "name": "Account Payment Return Import Iso20022",
-    "summary": """
-        This addon allows to import payment returns from ISO 20022 files
-        like PAIN or CAMT.""",
-    "version": "19.0.1.0.1",
+    "summary": "Allows to import payment returns from ISO 20022 (PAIN or CAMT)",
+    "version": "20.0.1.0.0",
     "development_status": "Mature",
     "license": "AGPL-3",
     "author": "Odoo Community Association (OCA),Tecnativa,ACSONE SA/NV",

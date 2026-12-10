@@ -4,20 +4,24 @@
 
 from odoo.exceptions import UserError
 
-from odoo.addons.account_payment_return_import.tests import TestPaymentReturnFile
+from odoo.addons.account_payment_return_import.tests.test_import_file import (
+    TestPaymentReturnFile,
+)
 
 
 class TestImport(TestPaymentReturnFile):
     """Run test to import payment return import."""
 
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.ref("base.main_company")
-        cls.acc_number = "NL77ABNA0574908765"
+        cls.company = cls.env.company
+        cls.account_number = "NL77ABNA0574908765"
         cls.acc_bank = cls.env["res.partner.bank"].create(
             {
-                "acc_number": cls.acc_number,
+                "account_number": cls.account_number,
                 "bank_name": "TEST BANK",
                 "company_id": cls.company.partner_id.id,
                 "partner_id": cls.company.partner_id.id,
