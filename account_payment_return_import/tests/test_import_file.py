@@ -3,10 +3,10 @@
 # Copyright 2024 Tecnativa - Carolina Fernandez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 import logging
 
 from odoo import fields
+from odoo.tools import BinaryBytes
 from odoo.tools.misc import file_open, file_path
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -61,12 +61,8 @@ class TestPaymentReturnFile(BaseCommon):
         import_model = self.env["payment.return.import"]
         return_model = self.env["payment.return"]
         return_path = file_path(module_name + "/tests/test_files/" + file_name)
-        return_file = base64.b64encode(file_open(return_path, "rb").read())
-        bank_return_id = import_model.create(
-            dict(
-                data_file=return_file,
-            )
-        )
+        return_file = BinaryBytes(file_open(return_path, "rb").read())
+        bank_return_id = import_model.create({"data_file": return_file})
         bank_return_id.import_file()
         if local_account:
             bank_account_id = import_model._find_bank_account_id(local_account)

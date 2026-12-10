@@ -2,6 +2,7 @@
 # Copyright 2021 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
 
@@ -12,14 +13,16 @@ from .test_import_file import TestPaymentReturnFile
 class TestImportBase(TestPaymentReturnFile):
     """Run test to import payment return import."""
 
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.ref("base.main_company")
-        cls.acc_number = "NL77ABNA0574908765"
+        cls.company = cls.env.company
+        cls.account_number = "NL77ABNA0574908765"
         cls.acc_bank = cls.env["res.partner.bank"].create(
             {
-                "acc_number": cls.acc_number,
+                "account_number": cls.account_number,
                 "bank_name": "TEST BANK",
                 "company_id": cls.company.id,
                 "partner_id": cls.company.partner_id.id,
@@ -64,9 +67,7 @@ class TestImportBase(TestPaymentReturnFile):
                 "currency_id": cls.env.user.company_id.currency_id.id,
                 "partner_id": cls.partner.id,
                 "invoice_line_ids": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
                             "account_id": cls.account_income.id,
                             "name": "Test line",

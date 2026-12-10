@@ -40,6 +40,6 @@ class BaseParser:
                 payment_return = self.parse_payment_return(row)
                 if len(payment_return["transactions"]):
                     payment_returns.append(payment_return)
-        except Exception:
-            raise UserError(self.env._("Couldn't load file data")) from Exception
+        except Exception as exc:
+            raise UserError(self.env._("Couldn't load file data")) from exc
         return payment_returns

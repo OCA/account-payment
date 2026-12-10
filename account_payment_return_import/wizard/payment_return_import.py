@@ -3,15 +3,13 @@
 # Copyright 2018 Tecnativa - Luis M. Ontalba
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 import logging
 from io import BytesIO
-from zipfile import BadZipfile, ZipFile  # BadZipFile in Python >= 3.2
+from zipfile import BadZipFile, ZipFile
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-
-from odoo.addons.base_iban.models.res_partner_bank import pretty_iban
+from odoo.tools.bank_account_number import format_account_number
 
 from .base_parser import BaseParser
 
@@ -49,7 +47,7 @@ class PaymentReturnImport(models.TransientModel):
         """Process the file chosen in the wizard, create bank payment return(s)
         and go to reconciliation."""
         self.ensure_one()
-        data_file = base64.b64decode(self.data_file)
+        data_file = self.data_file.content
         payment_returns, notifications = self.with_context(
             active_id=self.id
         )._import_file(data_file)
@@ -82,11 +80,11 @@ class PaymentReturnImport(models.TransientModel):
         try:
             with ZipFile(BytesIO(data_file), "r") as archive:
                 files = [
-                    archive.read(filename)
-                    for filename in archive.namelist()
-                    if not filename.endswith("/")
+                    archive.read(info)
+                    for info in archive.infolist()
+                    if not info.is_dir()
                 ]
-        except BadZipfile:
+        except BadZipFile:
             _logger.info("Invalid Zip file")
         # Parse the file(s)
         for import_file in files:
@@ -149,13 +147,13 @@ class PaymentReturnImport(models.TransientModel):
         parser = BaseParser()
         try:
             return parser.parse(data_file)
-        except Exception:
+        except Exception as exc:
             raise UserError(
                 self.env._(
                     "Could not make sense of the given file.\n"
                     "Did you install the module to support this type of file?"
                 )
-            ) from Exception
+            ) from exc
 
     @api.model
     def _check_parsed_data(self, payment_returns):
@@ -173,9 +171,9 @@ class PaymentReturnImport(models.TransientModel):
         """Get res.partner.bank ID"""
         bank_account_id = None
         if account_number and len(account_number) > 4:
-            iban_number = pretty_iban(account_number)
+            account_number = format_account_number(self.env, account_number)
             bank_account = self.env["res.partner.bank"].search(
-                [("acc_number", "=", iban_number)], limit=1
+                [("account_number", "=", account_number)], limit=1
             )
             if bank_account:
                 bank_account_id = bank_account.id
