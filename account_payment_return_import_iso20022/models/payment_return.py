@@ -23,8 +23,9 @@ class PaymentReturnLine(models.Model):
             if payment:
                 line.partner_id = payment.partner_id
                 line.move_line_ids |= payment.move_id.line_ids.filtered(
-                    lambda x, payment=payment: x.account_id
-                    == payment.destination_account_id
-                    and x.partner_id == payment.partner_id
+                    lambda x, payment=payment: (
+                        x.account_id == payment.destination_account_id
+                        and x.partner_id == payment.partner_id
+                    )
                 )
         return super()._find_match()
