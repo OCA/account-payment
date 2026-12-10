@@ -137,9 +137,9 @@ class CamtParser:
                 transactions = []
                 self.parse_transactions(ns, entry_node, transactions)
                 payment_return["transactions"].extend(transactions)
-                subno = 0
-                for transaction in payment_return["transactions"]:
-                    subno += 1
+                for subno, transaction in enumerate(
+                    payment_return["transactions"], start=1
+                ):
                     transaction["unique_import_id"] = (
                         "{return_name}{entry_subno}{transaction_subno}".format(
                             return_name=payment_return["name"],

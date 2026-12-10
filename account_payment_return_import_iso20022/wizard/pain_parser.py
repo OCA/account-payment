@@ -102,12 +102,8 @@ class PainParser:
             self.parse_transaction(ns, entry_node, transaction)
             payment_return["transactions"].append(transaction)
         # Give an unique ID to each transaction
-        subno = 0
-        for transaction in payment_return["transactions"]:
-            subno += 1
-            transaction["unique_import_id"] = payment_return["name"] + str(subno).zfill(
-                4
-            )
+        for subno, transaction in enumerate(payment_return["transactions"], start=1):
+            transaction["unique_import_id"] = f"{payment_return['name']}{subno:04d}"
         return payment_return
 
     def check_version(self, ns, root):
