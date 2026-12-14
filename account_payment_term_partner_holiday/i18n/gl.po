@@ -6,192 +6,212 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "April"
-msgstr ""
+msgstr "Abril"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "August"
-msgstr ""
+msgstr "Agosto"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model,name:account_payment_term_partner_holiday.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__day_from
+#, fuzzy
 msgid "Day From"
-msgstr ""
+msgstr "Día desde"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__day_to
+#, fuzzy
 msgid "Day To"
-msgstr ""
+msgstr "Día ata"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "December"
-msgstr ""
+msgstr "Decembro"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "February"
-msgstr ""
+msgstr "Febreiro"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "January"
-msgstr ""
+msgstr "Xaneiro"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model,name:account_payment_term_partner_holiday.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "July"
-msgstr ""
+msgstr "Xullo"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "June"
-msgstr ""
+msgstr "Xuño"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "March"
-msgstr ""
+msgstr "Marzo"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "May"
-msgstr ""
+msgstr "Maio"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__month_from
+#, fuzzy
 msgid "Month From"
-msgstr ""
+msgstr "Mes desde"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__month_to
+#, fuzzy
 msgid "Month To"
-msgstr ""
+msgstr "Mes ata"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.constraint,message:account_payment_term_partner_holiday.constraint_res_partner_holiday_month_consistency
+#, fuzzy
 msgid "Month from should be higher than month from"
-msgstr ""
+msgstr "O mes ata debe ser maior que o mes desde"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "November"
-msgstr ""
+msgstr "Novembro"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "October"
-msgstr ""
+msgstr "Outubro"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner_holiday__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model,name:account_payment_term_partner_holiday.model_res_partner_holiday
+#, fuzzy
 msgid "Partner Holidays"
-msgstr ""
+msgstr "Vacacións do contacto"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model,name:account_payment_term_partner_holiday.model_account_payment_term
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: account_payment_term_partner_holiday
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_partner__holiday_ids
 #: model:ir.model.fields,field_description:account_payment_term_partner_holiday.field_res_users__holiday_ids
+#, fuzzy
 msgid "Payment Terms Holidays"
-msgstr ""
+msgstr "Vacacións das condicións de pagamento"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "September"
-msgstr ""
+msgstr "Setembro"
 
 #. module: account_payment_term_partner_holiday
 #. odoo-python
 #: code:addons/account_payment_term_partner_holiday/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can't set the ending holidays period before the beginning."
-msgstr ""
+msgstr "Non pode establecer o final do período de vacacións antes do comezo."
