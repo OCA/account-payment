@@ -6,187 +6,225 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_register__amount_helper
+#, fuzzy
 msgid "Amount helper"
-msgstr ""
+msgstr "Axuda do importe"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_bank_statement_line__check_payment_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_move__check_payment_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment__check_payment_discount
+#, fuzzy
 msgid "Check Payment Discount"
-msgstr ""
+msgstr "Verificar o desconto de pagamento"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term__is_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term_line__is_discount
+#, fuzzy
 msgid ""
 "Check this box if this payment term has a discount. If discount is used the "
 "remaining amount of the invoice will not be paid"
 msgstr ""
+"Marque esta casilla se estas condicións de pagamento teñen desconto. Se se "
+"usa o desconto, non se pagará o importe restante da factura"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_product_product__is_exclude_shipping_amount
 #: model:ir.model.fields,help:account_payment_term_discount.field_product_template__is_exclude_shipping_amount
+#, fuzzy
 msgid "Check this box if want to exclude shipping charges from discount"
-msgstr ""
+msgstr "Marque esta casilla se quere excluír os gastos de envío do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term__is_exclude_taxes_discount
+#, fuzzy
 msgid "Check this box if want to exclude taxes from discount"
-msgstr ""
+msgstr "Marque esta casilla se quere excluír os impostos do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term__is_exclude_shipping_lines
+#, fuzzy
 msgid "Check this box if you want to exclude shipping charges from discount"
-msgstr ""
+msgstr "Marque esta casilla se quere excluír os gastos de envío do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_bank_statement_line__discount_date
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_move__discount_date
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment__discount_date
+#, fuzzy
 msgid ""
 "Compute discount on the invoice based on the payment term discount "
 "percentage.and the current date"
 msgstr ""
+"Calcular o desconto na factura baseándose na porcentaxe de desconto das "
+"condicións de pagamento percentage.and na data actual"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_register__discount_amt
+#, fuzzy
 msgid "Discount Amt"
-msgstr ""
+msgstr "Importe do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_bank_statement_line__discount_date
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_move__discount_date
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment__discount_date
+#, fuzzy
 msgid "Discount Date"
-msgstr ""
+msgstr "Data de desconto"
 
 #. module: account_payment_term_discount
 #: model_terms:ir.ui.view,arch_db:account_payment_term_discount.invoice_form_discounts
+#, fuzzy
 msgid "Discount Details"
-msgstr ""
+msgstr "Detalles do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_bank_statement_line__discount_amt
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_move__discount_amt
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment__discount_amt
+#, fuzzy
 msgid "Discount Possible"
-msgstr ""
+msgstr "Desconto posible"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_bank_statement_line__discount_amt
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_move__discount_amt
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment__discount_amt
+#, fuzzy
 msgid "Discount amount possible with the given payment term"
-msgstr ""
+msgstr "Importe de desconto posible coas condicións de pagamento indicadas"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term_line__discount_income_account_id
+#, fuzzy
 msgid "Discount on Purchases Account"
-msgstr ""
+msgstr "Desconto na conta de compras"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term_line__discount_expense_account_id
+#, fuzzy
 msgid "Discount on Sales Account"
-msgstr ""
+msgstr "Desconto na conta de vendas"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_bank_statement_line__discount_taken
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_move__discount_taken
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment__discount_taken
+#, fuzzy
 msgid "Discount taken"
-msgstr ""
+msgstr "Desconto aplicado"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term__is_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term_line__is_discount
+#, fuzzy
 msgid "Early Payment Discount"
-msgstr ""
+msgstr "Desconto por pagamento anticipado"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_product_product__is_exclude_shipping_amount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_product_template__is_exclude_shipping_amount
+#, fuzzy
 msgid "Exclude Shipping Amount"
-msgstr ""
+msgstr "Excluír o importe de envío"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term__is_exclude_shipping_lines
+#, fuzzy
 msgid "Exclude Shipping from Discount"
-msgstr ""
+msgstr "Excluír o envío do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_term__is_exclude_taxes_discount
+#, fuzzy
 msgid "Exclude Taxes from Discount"
-msgstr ""
+msgstr "Excluír os impostos do desconto"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_bank_statement_line__shipping_lines_total
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_move__shipping_lines_total
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment__shipping_lines_total
+#, fuzzy
 msgid "Exclude shipping lines total from discount if applicable in terms"
 msgstr ""
+"Excluír o total das liñas de envío do desconto se son aplicables nas "
+"condicións"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment_register__invoice_id
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: account_payment_term_discount
 #: model:ir.model,name:account_payment_term_discount.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_payment_term_discount
 #: model:ir.model,name:account_payment_term_discount.model_account_payment_term
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: account_payment_term_discount
 #: model:ir.model,name:account_payment_term_discount.model_account_payment_term_line
+#, fuzzy
 msgid "Payment Terms Line"
-msgstr ""
+msgstr "Liña de condicións de pagamento"
 
 #. module: account_payment_term_discount
 #: model:ir.model,name:account_payment_term_discount.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: account_payment_term_discount
 #: model:ir.model,name:account_payment_term_discount.model_account_payment_register
+#, fuzzy
 msgid "Register Payment"
-msgstr ""
+msgstr "Rexistrar pagamento"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_bank_statement_line__shipping_lines_total
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_move__shipping_lines_total
 #: model:ir.model.fields,field_description:account_payment_term_discount.field_account_payment__shipping_lines_total
+#, fuzzy
 msgid "Shipping Lines Total"
-msgstr ""
+msgstr "Total das liñas de envío"
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term_line__discount_income_account_id
+#, fuzzy
 msgid "This account will be used to post the discount on purchases."
-msgstr ""
+msgstr "Esta conta utilizarase para rexistrar o desconto nas compras."
 
 #. module: account_payment_term_discount
 #: model:ir.model.fields,help:account_payment_term_discount.field_account_payment_term_line__discount_expense_account_id
+#, fuzzy
 msgid "This account will be used to post the discount on sales."
-msgstr ""
+msgstr "Esta conta utilizarase para rexistrar o desconto nas vendas."
 
 #. module: account_payment_term_discount
 #. odoo-python
 #: code:addons/account_payment_term_discount/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "This method should only be called to process a single invoice's payment."
 msgstr ""
+"Este método só se debe invocar para procesar o pagamento dunha única factura."
