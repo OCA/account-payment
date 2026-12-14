@@ -8,74 +8,82 @@ msgstr ""
 "Project-Id-Version: account-payment (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-01-30 10:56+0000\n"
-"PO-Revision-Date: 2016-04-11 16:26+0000\n"
-"Last-Translator: <>\n"
-"Language-Team: Galician (http://www.transifex.com/oca/OCA-account-"
-"payment-8-0/language/gl/)\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: Galician (http://www.transifex.com/oca/OCA-account-payment-8-"
+"0/language/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "%d transactions had already been imported and were ignored."
-msgstr ""
+msgstr "%d transaccións xa foran importadas e ignoráronse."
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "1 transaction had already been imported and was ignored."
-msgstr ""
+msgstr "1 transacción xa fora importada e ignorouse."
 
 #. module: account_payment_return_import
 #: model:ir.model.constraint,message:account_payment_return_import.constraint_payment_return_line_unique_import_id
+#, fuzzy
 msgid "A payment return transaction can be imported only once!"
-msgstr ""
+msgstr "A transacción de devolución só se pode importar unha vez!"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,help:account_payment_return_import.field_payment_return_import__journal_id
+#, fuzzy
 msgid ""
 "Accounting journal related to the bank payment return you're importing. It "
 "has be be manually chosen for payment return formats which doesn't allow "
 "automatic journal detection."
 msgstr ""
+"Diario contable relacionado co ficheiro de devolucións que está a importar. "
+"Selecciónase manualmente para formatos de ficheiro que non permiten a "
+"detección automática do diario."
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Already imported items"
-msgstr ""
+msgstr "Elementos xa importados"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return__imported_bank_account_id
 #: model_terms:ir.ui.view,arch_db:account_payment_return_import.payment_return_search_view
+#, fuzzy
 msgid "Bank account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,help:account_payment_return_import.field_payment_return__imported_bank_account_id
+#, fuzzy
 msgid "Bank account from the imported file"
-msgstr ""
+msgstr "Conta bancaria do ficheiro importado"
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Can not determine journal for import."
-msgstr ""
+msgstr "Non se pode determinar o diario para importar."
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Can not find the account number %s."
-msgstr ""
+msgstr "Non se pode atopar o número de conta %s."
 
 #. module: account_payment_return_import
 #: model_terms:ir.ui.view,arch_db:account_payment_return_import.account_payment_return_import_view
@@ -85,18 +93,20 @@ msgstr "Cancelar"
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Could not make sense of the given file.\n"
 "Did you install the module to support this type of file?"
 msgstr ""
+"Non se puido interpretar o ficheiro fornecido.\n"
+"Instalou o módulo para admitir este tipo de ficheiro?"
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/base_parser.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Couldn't load file data"
-msgstr ""
+msgstr "Non se puido cargar o ficheiro de datos"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__create_uid
@@ -110,23 +120,29 @@ msgstr "Creado en"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,help:account_payment_return_import.field_payment_return_import__data_file
+#, fuzzy
 msgid ""
 "Get you bank payment returns in electronic format from your bank and select "
 "them here."
 msgstr ""
+"Obteña as súas devolucións de cobro en formato electrónico do seu banco e "
+"seleccióneas aquí."
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__hide_journal_field
+#, fuzzy
 msgid "Hide the journal field in the view"
-msgstr ""
+msgstr "Oculta o campo diario na vista"
 
 #. module: account_payment_return_import
 #: model_terms:ir.ui.view,arch_db:account_payment_return_import.account_payment_return_import_view
+#, fuzzy
 msgid ""
 "How to import your payment return :<br/>\n"
 "                    1. Download your Payment Return file from your bank "
@@ -135,6 +151,12 @@ msgid ""
 "support the file format.<br/>\n"
 "                    3. Select the file and click 'Import'."
 msgstr ""
+"Como importar as súas devolucións de cobro:<br/>\n"
+"                    1. Descargue o seu ficheiro de devolución de cobro do "
+"sitio web do seu banco.<br/>\n"
+"                    2. Asegúrese de que ten instalado o módulo axeitado que "
+"admita o formato de ficheiro.<br/>\n"
+"                    3. Seleccione o ficheiro e prema en 'Importar'."
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__id
@@ -143,25 +165,29 @@ msgstr "ID"
 
 #. module: account_payment_return_import
 #: model_terms:ir.ui.view,arch_db:account_payment_return_import.account_payment_return_import_view
+#, fuzzy
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_line__unique_import_id
+#, fuzzy
 msgid "Import ID"
-msgstr ""
+msgstr "ID de importación"
 
 #. module: account_payment_return_import
 #: model:ir.actions.act_window,name:account_payment_return_import.action_account_payment_return_import
 #: model:ir.model,name:account_payment_return_import.model_payment_return_import
 #: model:ir.ui.menu,name:account_payment_return_import.menu_account_payment_return_import
+#, fuzzy
 msgid "Import Payment Return"
-msgstr ""
+msgstr "Importar devolución de cobro"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__write_uid
@@ -175,58 +201,64 @@ msgstr "Última actualización en"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__match_after_import
+#, fuzzy
 msgid "Match After Import"
-msgstr ""
+msgstr "Casar referencias despois de importar"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_import__data_file
+#, fuzzy
 msgid "Payment Return File"
-msgstr ""
+msgstr "Ficheiro de devolucións"
 
 #. module: account_payment_return_import
 #: model:ir.model,name:account_payment_return_import.model_payment_return
+#, fuzzy
 msgid "Payment return"
-msgstr ""
+msgstr "Devolución de cobro"
 
 #. module: account_payment_return_import
 #: model:ir.model,name:account_payment_return_import.model_payment_return_line
+#, fuzzy
 msgid "Payment return lines"
-msgstr ""
+msgstr "Liñas da devolución"
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,field_description:account_payment_return_import.field_payment_return_line__raw_import_data
+#, fuzzy
 msgid "Raw Import Data"
-msgstr ""
+msgstr "Datos importados en bruto"
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The account of this payment return is linked to another journal."
-msgstr ""
+msgstr "A conta desta devolución está relacionada con outro diario."
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This file doesn't contain any payment return."
-msgstr ""
+msgstr "Este ficheiro non contén ningunha devolución."
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This file doesn't contain any transaction."
-msgstr ""
+msgstr "Este ficheiro non contén ningunha transacción."
 
 #. module: account_payment_return_import
 #: model:ir.model.fields,help:account_payment_return_import.field_payment_return_line__raw_import_data
+#, fuzzy
 msgid "XML RAW data stored for debugging/check purposes"
-msgstr ""
+msgstr "Datos XML en bruto gardados con propósito de depuración/verificación"
 
 #. module: account_payment_return_import
 #. odoo-python
 #: code:addons/account_payment_return_import/wizard/payment_return_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You have already imported this file."
-msgstr ""
+msgstr "Xa importou este ficheiro."
