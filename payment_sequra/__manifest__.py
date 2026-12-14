@@ -3,7 +3,7 @@
 {
     "name": "SeQura Payment Provider",
     "summary": "Integrates SeQura as a payment provider",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Accounting/Payment Providers",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "maintainers": ["juancarlosonate-tecnativa"],
