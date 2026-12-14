@@ -6,321 +6,379 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/hooks.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "A payment must always belongs to a bank or cash journal."
-msgstr ""
+msgstr "Un pagamento debe pertencer sempre a un banco ou a un diario de caixa."
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__account_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__amount
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__aml_amount_residual
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__aml_amount_residual
+#, fuzzy
 msgid "Amount Residual"
-msgstr ""
+msgstr "Importe residual"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__aml_amount_residual_currency
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__aml_amount_residual_currency
+#, fuzzy
 msgid "Amount Residual Currency"
-msgstr ""
+msgstr "Importe residual na moeda"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__amount_currency
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__amount_currency
+#, fuzzy
 msgid "Amount in Company Currency"
-msgstr ""
+msgstr "Importe en moeda da compañía"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__analytic_account_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__analytic_account_id
+#, fuzzy
 msgid "Analytic Account"
-msgstr ""
+msgstr "Conta analítica"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__commercial_partner_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__commercial_partner_id
+#, fuzzy
 msgid "Commercial Entity"
-msgstr ""
+msgstr "Entidade comercial"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__company_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment__line_payment_counterpart_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_inherit_account_payment_form
+#, fuzzy
 msgid "Counterpart Lines"
-msgstr ""
+msgstr "Liñas de contrapartida"
 
 #. module: account_payment_line
 #: model:ir.model,name:account_payment_line.model_account_payment_counterpart_line
+#, fuzzy
 msgid "Counterpart line payment"
-msgstr ""
+msgstr "Pagamento de liña de contrapartida"
 
 #. module: account_payment_line
 #: model:ir.model,name:account_payment_line.model_account_payment_counterpart_line_abstract
+#, fuzzy
 msgid "Counterpart line payment Abstract"
-msgstr ""
+msgstr "Pagamento de liña de contrapartida abstracto"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__currency_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__aml_date_maturity
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__aml_date_maturity
+#, fuzzy
 msgid "Date Maturity"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_inherit_account_payment_form
+#, fuzzy
 msgid "Delete Counterpart Lines"
-msgstr ""
+msgstr "Eliminar liñas de contrapartida"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__name
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__fully_paid
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__fully_paid
+#, fuzzy
 msgid "Fully Paid?"
-msgstr ""
+msgstr "Pagado por completo?"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__move_ids
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__move_ids
+#, fuzzy
 msgid "Journal Entries Created"
-msgstr ""
+msgstr "Asentos contables creados"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__move_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__move_id
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/hooks.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Journal Entry %s is not valid. In order to proceed, the journal items must "
 "share the same currency."
 msgstr ""
+"O asento contable  %s non é válido. Para continuar, os apuntamentos "
+"contables deben ter a mesma moeda."
 
 #. module: account_payment_line
 #: model:ir.model,name:account_payment_line.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__aml_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__aml_id
+#, fuzzy
 msgid "Journal Item to Reconcile"
-msgstr ""
+msgstr "Apunte contable para conciliar"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__partner_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__payment_id
+#, fuzzy
 msgid "Payment"
-msgstr ""
+msgstr "Pagamento"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_move_line__payment_line_id
+#, fuzzy
 msgid "Payment line"
-msgstr ""
+msgstr "Liña de pagamento"
 
 #. module: account_payment_line
 #: model:ir.model,name:account_payment_line.model_account_payment
+#, fuzzy
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_inherit_account_payment_form
+#, fuzzy
 msgid "Propose Payment Distribution"
-msgstr ""
+msgstr "Propoñer distribución do pagamento"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Residual"
-msgstr ""
+msgstr "Residual"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__residual_after_payment
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__residual_after_payment
+#, fuzzy
 msgid "Residual After Payment"
-msgstr ""
+msgstr "Residual despois do pagamento"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__residual_after_payment_currency
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__residual_after_payment_currency
+#, fuzzy
 msgid "Residual After Payment Currency"
-msgstr ""
+msgstr "Residual despois do pagamento na moeda"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Residual Currency"
-msgstr ""
+msgstr "Moeda do residual"
 
 #. module: account_payment_line
 #: model:ir.model.fields,help:account_payment_line.field_account_payment_counterpart_line__aml_date_maturity
 #: model:ir.model.fields,help:account_payment_line.field_account_payment_counterpart_line_abstract__aml_date_maturity
+#, fuzzy
 msgid ""
 "This field is used for payable and receivable journal entries. You can put "
 "the limit date for the payment of this line."
 msgstr ""
+"Este campo utilízase nos asentos contables a pagar e a cobrar. Pode "
+"establecer a data límite para o pagamento desta liña."
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Total Amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Total Amount Company Currency"
-msgstr ""
+msgstr "Importe total en moeda da compañía"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Total Due"
-msgstr ""
+msgstr "Total adeudado"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Total Due Currency"
-msgstr ""
+msgstr "Total pendente na moeda"
 
 #. module: account_payment_line
 #: model:ir.model.fields,help:account_payment_line.field_account_payment__line_payment_counterpart_ids
+#, fuzzy
 msgid ""
 "Use these lines to add matching lines, for example in a creditcard payment, "
 "financing interest or commission is added"
 msgstr ""
+"Use estas liñas para engadir liñas de correspondencia; por exemplo, nun "
+"pagamento con tarxeta de crédito engádense xuros de financiamento ou "
+"comisións"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Write-Off amount"
-msgstr ""
+msgstr "Importe do descuadre"
 
 #. module: account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_line.view_account_payment_line_tree
+#, fuzzy
 msgid "Write-Off amount currency"
-msgstr ""
+msgstr "Moeda do importe do descuadre"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/models/account_payment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Write-off"
-msgstr ""
+msgstr "Descuadre"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment__writeoff_account_id
+#, fuzzy
 msgid "Write-off Account"
-msgstr ""
+msgstr "Conta de descuadre"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__writeoff_account_id
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__writeoff_account_id
+#, fuzzy
 msgid "Write-off account"
-msgstr ""
+msgstr "Conta de descuadre"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/models/account_payment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Write-off account is not set for payment %(name)s"
-msgstr ""
+msgstr "Non se definiu a conta de descuadre para o pagamento %(name)s"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__writeoff_amount
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__writeoff_amount
+#, fuzzy
 msgid "Writeoff Amount"
-msgstr ""
+msgstr "Importe do descuadre"
 
 #. module: account_payment_line
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line__writeoff_amount_currency
 #: model:ir.model.fields,field_description:account_payment_line.field_account_payment_counterpart_line_abstract__writeoff_amount_currency
+#, fuzzy
 msgid "Writeoff Amount Currency"
-msgstr ""
+msgstr "Moeda do importe do descuadre"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/models/account_payment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You should set up write-off account on lines or in header to continue"
 msgstr ""
+"Debe configurar a conta de descuadre nas liñas ou na cabeceira para continuar"
 
 #. module: account_payment_line
 #. odoo-python
 #: code:addons/account_payment_line/models/counterpart_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "the amount exceeds the residual amount, please check the invoice %s"
-msgstr ""
+msgstr "o importe supera o importe residual, comprobe a factura %s"
