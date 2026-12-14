@@ -8,46 +8,53 @@ msgstr ""
 "Project-Id-Version: account-payment (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-15 18:00+0000\n"
-"PO-Revision-Date: 2016-04-08 17:47+0000\n"
-"Last-Translator: <>\n"
-"Language-Team: Galician (http://www.transifex.com/oca/OCA-account-"
-"payment-8-0/language/gl/)\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: Galician (http://www.transifex.com/oca/OCA-account-payment-8-"
+"0/language/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__reason_additional_information
+#, fuzzy
 msgid "Additional information on return reason."
-msgstr ""
+msgstr "Información adicional sobre o motivo da devolución."
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "All payments must be owned by the same partner"
-msgstr ""
+msgstr "Todos os pagamentos deben pertencer á mesma empresa"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__journal_id
+#, fuzzy
 msgid "Bank journal"
-msgstr ""
+msgstr "Diario do banco"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
@@ -56,43 +63,51 @@ msgstr "Cancelar"
 
 #. module: account_payment_return
 #: model:ir.model.fields.selection,name:account_payment_return.selection__payment_return__state__cancelled
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__expense_account
+#, fuzzy
 msgid "Charges Account"
-msgstr ""
+msgstr "Conta para a comisión"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__expense_amount
+#, fuzzy
 msgid "Charges Amount"
-msgstr ""
+msgstr "Importe da comisión"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__expense_partner_id
+#, fuzzy
 msgid "Charges Partner"
-msgstr ""
+msgstr "Empresa da comisión"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_reason__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__concept
+#, fuzzy
 msgid "Concept"
-msgstr ""
+msgstr "Concepto"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__create_uid
@@ -110,72 +125,85 @@ msgstr "Creado en"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__partner_id
+#, fuzzy
 msgid "Customer"
-msgstr ""
+msgstr "Cliente"
 
 #. module: account_payment_return
 #: model:ir.actions.act_window,name:account_payment_return.payment_return_action
 #: model:ir.ui.menu,name:account_payment_return.payment_return_menu
+#, fuzzy
 msgid "Customer Payment Returns"
-msgstr ""
+msgstr "Devolucións de cobros"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_account_journal__default_expense_account_id
+#, fuzzy
 msgid "Default Charges Account"
-msgstr ""
+msgstr "Conta predeterminada para comisións"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_account_journal__default_expense_partner_id
+#, fuzzy
 msgid "Default Charges Partner"
-msgstr ""
+msgstr "Empresa predeterminada para comisións"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_account_journal__default_expense_account_id
+#, fuzzy
 msgid "Default account for bank charges"
-msgstr ""
+msgstr "Conta predeterminada para comisións"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_account_journal__default_expense_partner_id
+#, fuzzy
 msgid "Default partner for charge expenses"
-msgstr ""
+msgstr "Empresa predeterminada para os gastos por comisións"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__display_name
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__display_name
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_reason__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_return
 #: model:ir.model.fields.selection,name:account_payment_return.selection__payment_return__state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: account_payment_return
 #: model:ir.model.fields.selection,name:account_payment_return.selection__payment_return__state__draft
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_search_view
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__id
@@ -186,57 +214,67 @@ msgstr "ID"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__message_has_error
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__message_has_sms_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_payment_return
 #: model:ir.model.fields.selection,name:account_payment_return.selection__payment_return__state__imported
+#, fuzzy
 msgid "Imported"
-msgstr ""
+msgstr "Importado"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_account_bank_statement_line__returned_payment
 #: model:ir.model.fields,help:account_payment_return.field_account_move__returned_payment
+#, fuzzy
 msgid "Invoice has been included on a payment that has been returned later."
-msgstr ""
+msgstr "A factura foi incluída nun pagamento que foi devolto máis tarde."
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "Invoice: %s"
-msgstr ""
+msgstr "Factura: %s"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.view_account_invoice_filter
+#, fuzzy
 msgid "Invoices whose payment has been returned"
-msgstr ""
+msgstr "Facturas cuxo pagamento foi devolto"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_account_journal
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_search_view
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__write_uid
@@ -254,256 +292,307 @@ msgstr "Última actualización en"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__line_ids
+#, fuzzy
 msgid "Line"
-msgstr ""
+msgstr "Liña"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Match"
-msgstr ""
+msgstr "Coincidir"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "Move lines: %s"
-msgstr ""
+msgstr "Apuntamentos: %s"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "Move: %s"
-msgstr ""
+msgstr "Asento: %s"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__date
+#, fuzzy
 msgid "Only for reference"
-msgstr ""
+msgstr "Só de referencia"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_account_partial_reconcile__origin_returned_move_ids
+#, fuzzy
 msgid "Origin Returned Move"
-msgstr ""
+msgstr "Asento orixinal de devolución"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_account_partial_reconcile
+#, fuzzy
 msgid "Partial Reconcile"
-msgstr ""
+msgstr "Conciliación parcial"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_account_move_line__partial_reconcile_returned_ids
+#, fuzzy
 msgid "Partial Reconcile Returned"
-msgstr ""
+msgstr "Conciliación parcial de devolución"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__partner_name
+#, fuzzy
 msgid "Partner Name"
-msgstr ""
+msgstr "Nome do contacto"
 
 #. module: account_payment_return
 #. odoo-javascript
 #: code:addons/account_payment_return/static/src/xml/account_payment_return.xml:0
+#, fuzzy
 msgid "Payment Info"
-msgstr ""
+msgstr "Información de pagamento"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid ""
 "Payment Line: %(move_names)s (%(partner_name)s) in Payment Return: "
 "%(return_name)s"
 msgstr ""
+"Liña de pagamento: %(move_names)s (%(partner_name)s) en devolución de "
+"pagamento: %(return_name)s"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__payment_method_line_id
+#, fuzzy
 msgid "Payment Method Line"
-msgstr ""
+msgstr "Liña de método de pagamento"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__move_line_ids
+#, fuzzy
 msgid "Payment Reference"
-msgstr ""
+msgstr "Referencia de pagamento"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid ""
 "Payment reference must be unique\n"
 "%s"
 msgstr ""
+"A referencia ao pagamento debe ser única\n"
+"%s"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__return_id
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Payment return"
-msgstr ""
+msgstr "Devolución de cobro"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_payment_return_line
+#, fuzzy
 msgid "Payment return lines"
-msgstr ""
+msgstr "Liñas da devolución"
 
 #. module: account_payment_return
 #: model:ir.model,name:account_payment_return.model_payment_return_reason
+#, fuzzy
 msgid "Payment return reason"
-msgstr ""
+msgstr "Motivos de devolución"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_account_bank_statement_line__returned_payment
 #: model:ir.model.fields,field_description:account_payment_return.field_account_move__returned_payment
+#, fuzzy
 msgid "Payment returned"
-msgstr ""
+msgstr "Devolución de cobro"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__concept
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__partner_name
+#, fuzzy
 msgid "Read from imported file. Only for reference."
-msgstr ""
+msgstr "Lido do ficheiro importado. Só como referencia."
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_reason__name
+#, fuzzy
 msgid "Reason"
-msgstr ""
+msgstr "Motivo"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__name
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__reference
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__reference
+#, fuzzy
 msgid "Reference to match moves from related documents"
-msgstr ""
+msgstr "Referencia aos asentos coincidentes desde documentos relacionados"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__move_id
+#, fuzzy
 msgid "Reference to the created journal entry"
-msgstr ""
+msgstr "Referencia ao asento creado"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "Return %s"
-msgstr ""
+msgstr "Devolución %s"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__date
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__date
+#, fuzzy
 msgid "Return date"
-msgstr ""
+msgstr "Data de devolución"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__reason_id
+#, fuzzy
 msgid "Return reason"
-msgstr ""
+msgstr "Motivo da devolución"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return_line__reason_additional_information
+#, fuzzy
 msgid "Return reason (info)"
-msgstr ""
+msgstr "Motivo da devolución"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.view_account_invoice_filter
+#, fuzzy
 msgid "Returned"
-msgstr ""
+msgstr "Devolto"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return_line__amount
+#, fuzzy
 msgid "Returned amount. Can be different from the move amount"
-msgstr ""
+msgstr "Importe devolto. Pode ser distinto do importe pagado"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/account_move.py:0
+#, fuzzy
 msgid "Returned on"
-msgstr ""
+msgstr "Devolto o"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__message_has_sms_error
+#, fuzzy
 msgid "SMS Delivery error"
-msgstr ""
+msgstr "Erro de envío do SMS"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__state
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_search_view
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__date
+#, fuzzy
 msgid "This date will be used as the account entry date."
-msgstr ""
+msgstr "Esta data utilizarase como data do asento contable."
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__total_amount
+#, fuzzy
 msgid "Total Amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_tree_view
+#, fuzzy
 msgid "Total amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: account_payment_return
 #: model_terms:ir.ui.view,arch_db:account_payment_return.payment_return_form_view
+#, fuzzy
 msgid "Total charges amount"
-msgstr ""
+msgstr "Importe total da comisión"
 
 #. module: account_payment_return
 #: model:ir.model.fields,field_description:account_payment_return.field_payment_return__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_payment_return
 #: model:ir.model.fields,help:account_payment_return.field_payment_return__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "You can not remove a payment return if state is 'Done'"
-msgstr ""
+msgstr "Non pode eliminar unha devolución de pagamentos se o estado é 'Feito'"
 
 #. module: account_payment_return
 #. odoo-python
 #: code:addons/account_payment_return/models/payment_return.py:0
+#, fuzzy
 msgid "You must input all moves references in the payment return."
-msgstr ""
+msgstr "Debes informar todas as referencias de cobro."
