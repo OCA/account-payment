@@ -22,7 +22,7 @@
                 <field name="invoice_id" />
                 <field name="invoice_ref" />
                 <field name="total" sum="Total" />
-                <group expand="0" string="Group By">
+                <group>
                     <filter
                         string="Partner"
                         name="partner_id"

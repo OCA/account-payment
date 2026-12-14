@@ -10,7 +10,7 @@ class ResPartnerAgingSupplier(models.Model):
     _auto = False
     _order = "partner_id"
 
-    partner_id = fields.Many2one("res.partner", "Partner", readonly=True)
+    partner_id = fields.Many2one("res.partner", readonly=True)
     max_days_overdue = fields.Integer("Days Outstanding", readonly=True)
     avg_days_overdue = fields.Integer(readonly=True)
     date = fields.Date(readonly=True)
@@ -24,7 +24,7 @@ class ResPartnerAgingSupplier(models.Model):
     days_due_91to120 = fields.Float("91/120", readonly=True)
     days_due_121togr = fields.Float("+121", readonly=True)
     invoice_ref = fields.Char("Their Invoice", size=25, readonly=True)
-    invoice_id = fields.Many2one("account.move", "Invoice", readonly=True)
+    invoice_id = fields.Many2one("account.move", readonly=True)
     salesman = fields.Many2one("res.users", "Sales Rep", readonly=True)
 
     def execute_aging_query(self, age_date=False):
