@@ -3,6 +3,8 @@
 from odoo import models
 from odoo.exceptions import UserError
 
+from odoo.addons.payment import utils as payment_utils
+
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
@@ -65,7 +67,9 @@ class StockPicking(models.Model):
         payload = transaction._sequra_prepare_order_request_payload()
         items = transaction._get_sequra_items()
         currency = transaction.currency_id.name or "EUR"
-        total = int(transaction.amount * 100)
+        total = payment_utils.to_minor_currency_units(
+            transaction.amount, transaction.currency_id
+        )
         payload["order"].pop("cart", None)
         payload["order"]["unshipped_cart"] = {
             "currency": currency,

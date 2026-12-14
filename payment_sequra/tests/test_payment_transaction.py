@@ -4,6 +4,7 @@
 from unittest.mock import patch
 from urllib.parse import quote as url_quote
 
+from odoo.fields import Command
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -149,6 +150,57 @@ class TestPaymentTransaction(SequraCommon, PaymentHttpCommon):
         ):
             tx._process_notification_data(notification_data)
         self.assertEqual(tx.state, "done")
+
+    @mute_logger("odoo.addons.payment_sequra.models.payment_transaction")
+    def test_cart_items_add_up_to_order_total(self):
+        self.env.company.tax_calculation_rounding_method = "round_globally"
+        tax = self.env["account.tax"].create({"name": "Tax 21%", "amount": 21.0})
+        sale_order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": self.product.id,
+                            "price_unit": price_unit,
+                            "tax_id": [Command.set(taxes.ids)],
+                        }
+                    )
+                    for price_unit, taxes in (
+                        (10.004, tax),
+                        (10.004, tax),
+                        (8.2, tax.browse()),
+                    )
+                ],
+            }
+        )
+        tx = self._create_transaction(
+            flow="redirect",
+            amount=sale_order.amount_total,
+            sale_order_ids=[Command.set(sale_order.ids)],
+        )
+        sale_order.action_confirm()
+        invoice = sale_order._create_invoices()
+        invoice.invoice_line_ids = [Command.create({"name": "Free text"})]
+        invoice.action_post()
+        for documents in (
+            {},
+            {"sale_order_ids": [Command.clear()], "invoice_ids": invoice.ids},
+        ):
+            tx.write(documents)
+            with patch(
+                "odoo.addons.payment_sequra.models.payment_provider.PaymentProvider._sequra_make_request",
+                return_value=self._create_mock_sequra_order_response(),
+            ) as mock_request:
+                tx._get_specific_rendering_values({})
+            cart = mock_request.call_args.kwargs["payload"]["order"]["cart"]
+            self.assertEqual(cart["order_total_with_tax"], 3241)
+            self.assertEqual(
+                sum(item["total_with_tax"] for item in cart["items"]), 3241
+            )
+            self.assertTrue(
+                all(item["reference"] and item["name"] for item in cart["items"])
+            )
 
     @mute_logger("odoo.addons.payment_sequra.models.payment_transaction")
     def test_complete_invoice_payment_flow(self):
