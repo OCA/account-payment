@@ -3,6 +3,7 @@
 
 import time
 
+from odoo import Command
 from odoo.tests.common import TransactionCase
 
 
@@ -153,6 +154,70 @@ class TestAccountPaymentWidgetAmount(TransactionCase):
         self.assertEqual(invoice.amount_residual, 0.0)
         self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertFalse(payment_ml.reconciled)
+
+    def test_installment_limit(self):
+        payment_term = self.env["account.payment.term"].create(
+            {
+                "name": "Two Installments",
+                "company_id": self.company.id,
+                "line_ids": [
+                    Command.create(
+                        {"value": "percent", "value_amount": 50, "nb_days": days}
+                    )
+                    for days in (0, 30)
+                ],
+            }
+        )
+        invoice = self.account_move_model.create(
+            {
+                "move_type": "out_invoice",
+                "journal_id": self.sale_journal.id,
+                "partner_id": self.partner.id,
+                "currency_id": self.company.currency_id.id,
+                "invoice_payment_term_id": payment_term.id,
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Line 1",
+                            "price_unit": 200.0,
+                            "account_id": self.account_income.id,
+                            "tax_ids": [Command.clear()],
+                        }
+                    )
+                ],
+            }
+        )
+        invoice.action_post()
+        payment = self.account_payment_model.create(
+            {
+                "payment_type": "inbound",
+                "payment_method_id": self.env.ref(
+                    "account.account_payment_method_manual_in"
+                ).id,
+                "partner_type": "customer",
+                "partner_id": self.partner.id,
+                "amount": 200.0,
+                "currency_id": self.company.currency_id.id,
+                "date": time.strftime("%Y-%m-%d"),
+                "journal_id": self.bank_journal.id,
+                "company_id": self.company.id,
+            }
+        )
+        payment.action_post()
+        payment_ml = payment.move_id.line_ids.filtered(
+            lambda line: line.account_id == self.account_receivable
+        )
+        installments = invoice.line_ids.filtered(
+            lambda line: line.account_id == self.account_receivable
+        ).sorted("date_maturity")
+
+        invoice.with_context(paid_amount=40.0).js_assign_outstanding_line(payment_ml.id)
+
+        self.assertEqual(invoice.amount_residual, 160.0)
+        self.assertEqual(payment_ml.amount_residual, -160.0)
+        self.assertRecordValues(
+            installments, [{"amount_residual": 60.0}, {"amount_residual": 100.0}]
+        )
 
     def test_02(self):
         """Tests that I can create an invoice in foreign currency,
