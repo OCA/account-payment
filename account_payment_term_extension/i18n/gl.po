@@ -9,56 +9,65 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-03-30 02:46+0000\n"
-"PO-Revision-Date: 2018-03-30 02:46+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_term_extension
 #: model:account.payment.term,name:account_payment_term_extension.amount_untaxed_lines
+#, fuzzy
 msgid "10% + 40% + Balance"
-msgstr ""
+msgstr "10% + 40% + Saldo"
 
 #. module: account_payment_term_extension
 #: model:account.payment.term,name:account_payment_term_extension.sixty_days_end_of_month
 #: model_terms:account.payment.term,note:account_payment_term_extension.sixty_days_end_of_month
+#, fuzzy
 msgid "60 Days End of Month"
-msgstr ""
+msgstr "60 días a final de mes"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,help:account_payment_term_extension.field_account_payment_term__sequential_lines
+#, fuzzy
 msgid "Allows to apply a chronological order on lines."
-msgstr ""
+msgstr "Permite aplicar unha orde cronolóxica nas liñas."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_line__amount_round
+#, fuzzy
 msgid "Amount Rounding"
-msgstr ""
+msgstr "Redondeo do importe"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,help:account_payment_term_extension.field_res_company__payment_terms_delay_type
 #: model:ir.model.fields,help:account_payment_term_extension.field_res_config_settings__payment_terms_delay_type
+#, fuzzy
 msgid "Choose the type of delay when creating new payment terms."
-msgstr ""
+msgstr "Escolla o tipo de prazo ao crear novas condicións de pagamento."
 
 #. module: account_payment_term_extension
 #: model:ir.model,name:account_payment_term_extension.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_payment_term_extension
 #: model:ir.model,name:account_payment_term_extension.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: account_payment_term_extension
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.res_config_settings_view_form
+#, fuzzy
 msgid "Configure the type of delay for payment terms."
-msgstr ""
+msgstr "Configure o tipo de prazo das condicións de pagamento."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__create_uid
@@ -73,64 +82,72 @@ msgstr "Creado en"
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term_holiday.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Date %s cannot is both a holiday and a Postponed date"
-msgstr ""
+msgstr "A data %s non pode ser á vez un festivo e unha data aprazada"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields.selection,name:account_payment_term_extension.selection__res_company__payment_terms_delay_type__days
+#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields.selection,name:account_payment_term_extension.selection__res_company__payment_terms_delay_type__months
+#, fuzzy
 msgid "Days and Months"
-msgstr ""
+msgstr "Días e meses"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields.selection,name:account_payment_term_extension.selection__res_company__payment_terms_delay_type__weeks
+#, fuzzy
 msgid "Days and Weeks"
-msgstr ""
+msgstr "Días e semanas"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields.selection,name:account_payment_term_extension.selection__res_company__payment_terms_delay_type__weeks_and_months
+#, fuzzy
 msgid "Days, Weeks and Months"
-msgstr ""
+msgstr "Días, semanas e meses"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_line__delay_type
+#, fuzzy
 msgid "Delay Type"
-msgstr ""
+msgstr "Tipo de atraso"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__holiday
+#, fuzzy
 msgid "Holiday"
-msgstr ""
+msgstr "Festivo"
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term_holiday.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Holiday %s can only be postponed into the future"
-msgstr ""
+msgstr "O festivo %s só se pode aprazar ao futuro"
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term_holiday.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Holiday %s is duplicated in current payment term"
-msgstr ""
+msgstr "O festivo %s está duplicado nas condicións de pagamento actuais"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term__holiday_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.view_payment_term_form
+#, fuzzy
 msgid "Holidays"
-msgstr ""
+msgstr "Festivos"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__id
@@ -149,117 +166,144 @@ msgstr "Última actualización en"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__payment_id
+#, fuzzy
 msgid "Payment"
-msgstr ""
+msgstr "Pagamento"
 
 #. module: account_payment_term_extension
 #: model:ir.model,name:account_payment_term_extension.model_account_payment_term_holiday
+#, fuzzy
 msgid "Payment Term Holidays"
-msgstr ""
+msgstr "Festivos das condicións de pagamento"
 
 #. module: account_payment_term_extension
 #: model:ir.model,name:account_payment_term_extension.model_account_payment_term
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.res_config_settings_view_form
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: account_payment_term_extension
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.res_config_settings_view_form
+#, fuzzy
 msgid "Payment Terms Delay Types"
-msgstr ""
+msgstr "Tipos de prazo das condicións de pagamento"
 
 #. module: account_payment_term_extension
 #: model:ir.model,name:account_payment_term_extension.model_account_payment_term_line
+#, fuzzy
 msgid "Payment Terms Line"
-msgstr ""
+msgstr "Liña de condicións de pagamento"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_line__payment_days
+#, fuzzy
 msgid "Payment day(s)"
-msgstr ""
+msgstr "Día(s) de pagamento"
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Payment days field format is not valid."
-msgstr ""
+msgstr "O campo días de pagamento non ten un formato válido."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_res_company__payment_terms_delay_type
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_res_config_settings__payment_terms_delay_type
+#, fuzzy
 msgid "Payment terms Delay types"
-msgstr ""
+msgstr "Tipos de prazo das condicións de pagamento"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields.selection,name:account_payment_term_extension.selection__account_payment_term_line__value__percent_amount_untaxed
+#, fuzzy
 msgid "Percent (Untaxed amount)"
-msgstr ""
+msgstr "Porcentaxe (base impoñible)"
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Percentage of amount untaxed can't be used with foreign currencies"
 msgstr ""
+"A porcentaxe da base impoñible non se pode usar con moedas estranxeiras."
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Percentages on the Payment Terms lines must be between 0 and 100."
 msgstr ""
+"As porcentaxes nas liñas de condicións de pagamento deben estar entre 0 e "
+"100."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_holiday__date_postponed
+#, fuzzy
 msgid "Postponed date"
-msgstr ""
+msgstr "Data aprazada"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,help:account_payment_term_extension.field_account_payment_term_line__payment_days
+#, fuzzy
 msgid ""
 "Put here the day or days when the partner makes the payment. Separate each "
 "possible payment day with dashes (-), commas (,) or spaces ( )."
 msgstr ""
+"Poña aquí o día ou os días en que o socio fai o pagamento. Separe cada día "
+"de pagamento posible con guións (-), comas (,) ou espazos ( )."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,help:account_payment_term_extension.field_account_payment_term_line__value
+#, fuzzy
 msgid "Select here the kind of valuation related to this payment terms line."
 msgstr ""
+"Seleccione aquí o tipo de valoración relacionada con esta liña de condicións "
+"de pagamento."
 
 #. module: account_payment_term_extension
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.res_config_settings_view_form
+#, fuzzy
 msgid "Select the Delay Type options that will be available in Payment Terms."
 msgstr ""
+"Seleccione as opcións de tipo de prazo que estarán dispoñibles nas "
+"condicións de pagamento."
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term__sequential_lines
+#, fuzzy
 msgid "Sequential Lines"
-msgstr ""
+msgstr "Vencemento en función do vencemento anterior"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,help:account_payment_term_extension.field_account_payment_term_line__amount_round
+#, fuzzy
 msgid "Sets the amount so that it is a multiple of this value."
-msgstr ""
+msgstr "Establece o importe para que sexa un múltiplo deste valor."
 
 #. module: account_payment_term_extension
 #. odoo-python
 #: code:addons/account_payment_term_extension/models/account_payment_term.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This module is not compatible with cash rounding"
-msgstr ""
+msgstr "Este módulo non é compatible co redondeo de caixa"
 
 #. module: account_payment_term_extension
 #: model:ir.model.fields,field_description:account_payment_term_extension.field_account_payment_term_line__value
+#, fuzzy
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #. module: account_payment_term_extension
 #: model_terms:ir.ui.view,arch_db:account_payment_term_extension.view_payment_term_form
+#, fuzzy
 msgid ""
 "When a payment term coincides with a holiday, it is postponed to the chosen "
 "date."
 msgstr ""
+"Cando as condicións de pagamento coinciden cun festivo, aprazanse á data "
+"elixida."
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
