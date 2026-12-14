@@ -10,6 +10,8 @@ from odoo import models
 from odoo.exceptions import ValidationError
 from odoo.http import request
 
+from odoo.addons.payment import utils as payment_utils
+
 from ..controllers.main import SequraController
 
 _logger = logging.getLogger(__name__)
@@ -43,36 +45,49 @@ class PaymentTransaction(models.Model):
 
     def _get_sequra_items(self):
         self.ensure_one()
+        base_lines = []
         order = self.sale_order_ids[:1]
-        if order:
-            return [
-                {
-                    "reference": line.product_id.id,
-                    "name": line.product_id.name,
-                    "quantity": int(line.product_uom_qty),
-                    "price_with_tax": int(line.price_reduce_taxinc * 100),
-                    "total_with_tax": int(line.price_total * 100),
-                    "downloadable": line.product_id.type == "service",
-                }
-                for line in order.order_line.filtered(
-                    lambda line: not line.display_type
-                )
-            ]
         invoice = self.invoice_ids[:1]
-        if invoice:
-            return [
-                {
-                    "reference": line.product_id.id,
-                    "name": line.product_id.name,
-                    "quantity": int(line.quantity),
-                    "price_with_tax": int(line.price_total * 100),
-                    "total_with_tax": int(line.price_total * 100),
-                    "downloadable": line.product_id.type == "service",
-                }
-                for line in invoice.invoice_line_ids.filtered(
-                    lambda line: line.display_type not in ("line_note", "line_section")
-                )
+        if order:
+            AccountTax = self.env["account.tax"]
+            base_lines = [
+                line._prepare_base_line_for_taxes_computation()
+                for line in order._get_priced_lines()
             ]
+            AccountTax._add_tax_details_in_base_lines(base_lines, order.company_id)
+            AccountTax._round_base_lines_tax_details(base_lines, order.company_id)
+        elif invoice:
+            base_lines = invoice._get_rounded_base_and_tax_lines()[0]
+        items = []
+        for base_line in base_lines:
+            product = base_line["product_id"]
+            record = base_line["record"]
+            quantity = base_line["quantity"]
+            currency = base_line["currency_id"]
+            tax_details = base_line["tax_details"]
+            total = (
+                tax_details["total_excluded_currency"]
+                + tax_details["delta_total_excluded_currency"]
+                + sum(
+                    tax_data["tax_amount_currency"]
+                    for tax_data in tax_details["taxes_data"]
+                )
+            )
+            items.append(
+                {
+                    "reference": product.id or record.name,
+                    "name": product.name or record.name,
+                    "quantity": int(quantity),
+                    "price_with_tax": payment_utils.to_minor_currency_units(
+                        total / quantity if quantity else 0.0, currency
+                    ),
+                    "total_with_tax": payment_utils.to_minor_currency_units(
+                        total, currency
+                    ),
+                    "downloadable": product.type == "service",
+                }
+            )
+        return items
 
     def _sequra_prepare_order_request_payload(self):
         # https://docs.sequrapi.com/checkout/order_documentation.html
@@ -113,7 +128,9 @@ class PaymentTransaction(models.Model):
                 "cart": {
                     "currency": self.currency_id.name or "EUR",
                     "gift": False,
-                    "order_total_with_tax": int(self.amount * 100),
+                    "order_total_with_tax": payment_utils.to_minor_currency_units(
+                        self.amount, self.currency_id
+                    ),
                     "items": self._get_sequra_items(),
                 },
                 "customer": {
