@@ -6,194 +6,232 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Date due"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Date invoice"
-msgstr ""
+msgstr "Data da factura"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "From invoices"
-msgstr ""
+msgstr "De facturas"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Full reconciled"
-msgstr ""
+msgstr "Conciliado completamente"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Incoming"
-msgstr ""
+msgstr "Entrante"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: account_due_list
 #: model:ir.model.fields,field_description:account_due_list.field_account_move_line__invoice_date
+#, fuzzy
 msgid "Invoice Date"
-msgstr ""
+msgstr "Data da factura"
 
 #. module: account_due_list
 #: model:ir.model.fields,field_description:account_due_list.field_account_move_line__invoice_user_id
+#, fuzzy
 msgid "Invoice salesperson"
-msgstr ""
+msgstr "Comercial da factura"
 
 #. module: account_due_list
 #: model:ir.model,name:account_due_list.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Not Full Reconciled"
-msgstr ""
+msgstr "Non conciliado completamente"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Outgoing"
-msgstr ""
+msgstr "Saínte"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Overdue"
-msgstr ""
+msgstr "Vencida"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Partial reconciled"
-msgstr ""
+msgstr "Conciliado parcialmente"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_due_list
 #: model:ir.model.fields,field_description:account_due_list.field_account_move_line__partner_ref
+#, fuzzy
 msgid "Partner Ref"
-msgstr ""
+msgstr "Campo \"Referencia\" do contacto"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Payable"
-msgstr ""
+msgstr "A pagar"
 
 #. module: account_due_list
 #: model:ir.model.fields,field_description:account_due_list.field_account_move_line__payment_term_id
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: account_due_list
 #: model:ir.actions.act_window,name:account_due_list.action_invoice_payments
 #: model:ir.ui.menu,name:account_due_list.menu_action_invoice_payments
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_graph
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_pivot
+#, fuzzy
 msgid "Payments and due list"
-msgstr ""
+msgstr "Efectos"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Posted"
-msgstr ""
+msgstr "Publicado"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Receivable"
-msgstr ""
+msgstr "A cobrar"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Reconciled"
-msgstr ""
+msgstr "Conciliado"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Salesperson"
-msgstr ""
+msgstr "Comercial"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Search Payments"
-msgstr ""
+msgstr "Buscar efectos"
 
 #. module: account_due_list
 #: model:ir.model.fields,field_description:account_due_list.field_account_move_line__invoice_origin
+#, fuzzy
 msgid "Source Doc"
-msgstr ""
+msgstr "Doc. orixe"
 
 #. module: account_due_list
 #: model:ir.model.fields,help:account_due_list.field_account_move_line__invoice_origin
+#, fuzzy
 msgid "The document(s) that generated the invoice."
-msgstr ""
+msgstr "O documento ou documentos que xeraron esta factura"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total Balance"
-msgstr ""
+msgstr "Saldo total"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total Credit"
-msgstr ""
+msgstr "Crédito total"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total Debit"
-msgstr ""
+msgstr "Débito total"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total Residual"
-msgstr ""
+msgstr "Total residual"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total Residual Currency"
-msgstr ""
+msgstr "Total pendente en moeda"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_tree
+#, fuzzy
 msgid "Total amount currency"
-msgstr ""
+msgstr "Importe total en moeda"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Unposted"
-msgstr ""
+msgstr "Non publicado"
 
 #. module: account_due_list
 #: model_terms:ir.ui.view,arch_db:account_due_list.view_payments_filter
+#, fuzzy
 msgid "Unreconciled"
-msgstr ""
+msgstr "Non conciliado"
