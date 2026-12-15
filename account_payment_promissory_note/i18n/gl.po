@@ -6,48 +6,61 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_promissory_note
 #: model_terms:ir.ui.view,arch_db:account_payment_promissory_note.view_account_payment_form_multi
+#, fuzzy
 msgid ""
 "<span class=\"text-muted\" invisible=\"not promissory_note\">\n"
 "                    Set date due to all payments or empty to select last date due of each partner invoices group\n"
 "                </span>"
 msgstr ""
+"<span class=\"text-muted\" invisible=\"not promissory_note\">\n"
+"                    Estableza a data de vencemento para todos os pagamentos "
+"ou déixeo baleiro para seleccionar a última data de vencemento de cada grupo "
+"de facturas do contacto\n"
+"                </span>"
 
 #. module: account_payment_promissory_note
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_payment__date_due
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_payment_register__date_due
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_promissory_note_mixin__date_due
+#, fuzzy
 msgid "Due Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_payment_promissory_note
 #: model:ir.model,name:account_payment_promissory_note.model_account_payment_register
+#, fuzzy
 msgid "Pay"
-msgstr ""
+msgstr "Pagar"
 
 #. module: account_payment_promissory_note
 #: model:ir.model,name:account_payment_promissory_note.model_account_payment
+#, fuzzy
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #. module: account_payment_promissory_note
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_payment__promissory_note
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_payment_register__promissory_note
 #: model:ir.model.fields,field_description:account_payment_promissory_note.field_account_promissory_note_mixin__promissory_note
 #: model_terms:ir.ui.view,arch_db:account_payment_promissory_note.view_account_payment_search
+#, fuzzy
 msgid "Promissory Note"
-msgstr ""
+msgstr "Pagaré"
 
 #. module: account_payment_promissory_note
 #: model:ir.model,name:account_payment_promissory_note.model_account_promissory_note_mixin
+#, fuzzy
 msgid "Promissory Note Mixin"
-msgstr ""
+msgstr "Mestura de pagarés"
