@@ -6,179 +6,215 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: payment_amazon_pay
 #: model_terms:ir.ui.view,arch_db:payment_amazon_pay.amazon_pay_checkout_button
+#, fuzzy
 msgid ""
 "<small class=\"text-muted d-block text-center mt-2\">\n"
 "                You will be redirected to Amazon to sign in and confirm your payment.\n"
 "            </small>"
 msgstr ""
+"<small class=\"text-muted d-block text-center mt-2\">\n"
+"                Vai ser redirixido a Amazon para iniciar sesión e confirmar "
+"o seu pagamento.\n"
+"            </small>"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__code__amazon_pay
 #: model:payment.provider,name:payment_amazon_pay.payment_provider_amazon_pay
+#, fuzzy
 msgid "Amazon Pay"
-msgstr ""
+msgstr "Amazon Pay"
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_provider.py:0
+#, fuzzy
 msgid "Amazon Pay API error: %s"
-msgstr ""
+msgstr "Erro da API de Amazon Pay: %s"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_transaction__amazon_pay_charge_id
+#, fuzzy
 msgid "Amazon Pay Charge"
-msgstr ""
+msgstr "Cargo de Amazon Pay"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_transaction__amazon_pay_charge_permission_id
+#, fuzzy
 msgid "Amazon Pay Charge Permission"
-msgstr ""
+msgstr "Permiso de cargo de Amazon Pay"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_transaction__amazon_pay_checkout_session_id
+#, fuzzy
 msgid "Amazon Pay Checkout Session"
-msgstr ""
+msgstr "Sesión de pagamento de Amazon Pay"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_private_key
+#, fuzzy
 msgid "Amazon Pay Checkout v2 private key in PEM format."
-msgstr ""
+msgstr "Clave privada de Amazon Pay Checkout v2 en formato PEM."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_store_id
+#, fuzzy
 msgid "Amazon Pay Checkout v2 store identifier."
-msgstr ""
+msgstr "Identificador de tenda de Amazon Pay Checkout v2."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_transaction__amazon_pay_refund_id
+#, fuzzy
 msgid "Amazon Pay Refund"
-msgstr ""
+msgstr "Reembolso de Amazon Pay"
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay charge ID is missing on the source transaction."
-msgstr ""
+msgstr "Falta o ID de cargo de Amazon Pay na transacción de orixe."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay declined the payment."
-msgstr ""
+msgstr "Amazon Pay rexeitou o pagamento."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay did not accept the refund request."
-msgstr ""
+msgstr "Amazon Pay non aceptou a solicitude de reembolso."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay did not return a checkout session id."
-msgstr ""
+msgstr "Amazon Pay non devolveu un ID de sesión de pagamento."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_merchant_id
+#, fuzzy
 msgid "Amazon Pay merchant identifier."
-msgstr ""
+msgstr "Identificador de comerciante de Amazon Pay."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_provider.py:0
+#, fuzzy
 msgid "Amazon Pay private key is missing."
-msgstr ""
+msgstr "Falta a clave privada de Amazon Pay."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_public_key_id
+#, fuzzy
 msgid "Amazon Pay public key ID used to sign requests."
-msgstr ""
+msgstr "ID de clave pública de Amazon Pay utilizado para asinar solicitudes."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay returned an unexpected state: %s"
-msgstr ""
+msgstr "Amazon Pay devolveu un estado inesperado: %s"
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay: could not retrieve the payment status."
-msgstr ""
+msgstr "Amazon Pay: non se puido obter o estado do pagamento."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay: no transaction found for the received data."
-msgstr ""
+msgstr "Amazon Pay: non se atopou ningunha transacción para os datos recibidos."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay: the paid amount does not match this order."
-msgstr ""
+msgstr "Amazon Pay: o importe pagado non coincide con este pedido."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/models/payment_transaction.py:0
+#, fuzzy
 msgid "Amazon Pay: the payment does not match this order."
-msgstr ""
+msgstr "Amazon Pay: o pagamento non coincide con este pedido."
 
 #. module: payment_amazon_pay
 #. odoo-python
 #: code:addons/payment_amazon_pay/controllers/main.py:0
+#, fuzzy
 msgid "Amazon Pay: transaction not found."
-msgstr ""
+msgstr "Amazon Pay: transacción non atopada."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_checkout_language
+#, fuzzy
 msgid "Checkout Language"
-msgstr ""
+msgstr "Idioma do pagamento"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__en_gb
+#, fuzzy
 msgid "English (UK)"
-msgstr ""
+msgstr "Inglés (Reino Unido)"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__en_us
+#, fuzzy
 msgid "English (US)"
-msgstr ""
+msgstr "Inglés (EE. UU.)"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_region__eu
+#, fuzzy
 msgid "Europe"
-msgstr ""
+msgstr "Europa"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__fr_fr
+#, fuzzy
 msgid "French"
-msgstr ""
+msgstr "Francés"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__de_de
+#, fuzzy
 msgid "German"
-msgstr ""
+msgstr "Alemán"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__it_it
+#, fuzzy
 msgid "Italian"
-msgstr ""
+msgstr "Italiano"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_region__jp
@@ -187,101 +223,124 @@ msgstr ""
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__ja_jp
+#, fuzzy
 msgid "Japanese"
-msgstr ""
+msgstr "Xaponés"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_merchant_id
+#, fuzzy
 msgid "Merchant ID"
-msgstr ""
+msgstr "ID de comerciante"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_region__na
+#, fuzzy
 msgid "North America"
-msgstr ""
+msgstr "Norteamérica"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_sandbox_simulation_code
+#, fuzzy
 msgid "Optional sandbox simulation code used by Amazon Pay."
 msgstr ""
+"Código opcional de simulación de contorno de probas usado por Amazon Pay."
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__amazon_pay_soft_descriptor
+#, fuzzy
 msgid "Optional text displayed on the buyer statement when supported."
 msgstr ""
+"Texto opcional que se amosa no extracto do comprador cando é compatible."
 
 #. module: payment_amazon_pay
 #: model:ir.model,name:payment_amazon_pay.model_payment_provider
+#, fuzzy
 msgid "Payment Provider"
-msgstr ""
+msgstr "Provedor de pagamento"
 
 #. module: payment_amazon_pay
 #: model:ir.model,name:payment_amazon_pay.model_payment_transaction
+#, fuzzy
 msgid "Payment Transaction"
-msgstr ""
+msgstr "Transacción de pagamento"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_private_key
+#, fuzzy
 msgid "Private Key"
-msgstr ""
+msgstr "Clave privada"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_public_key_id
+#, fuzzy
 msgid "Public Key ID"
-msgstr ""
+msgstr "ID de clave pública"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_region
+#, fuzzy
 msgid "Region"
-msgstr ""
+msgstr "Rexión"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_sandbox_simulation_code
+#, fuzzy
 msgid "Sandbox Simulation Code"
-msgstr ""
+msgstr "Código de simulación de contorno de probas"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_soft_descriptor
+#, fuzzy
 msgid "Soft Descriptor"
-msgstr ""
+msgstr "Descritor suave"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields.selection,name:payment_amazon_pay.selection__payment_provider__amazon_pay_checkout_language__es_es
+#, fuzzy
 msgid "Spanish"
-msgstr ""
+msgstr "Español"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,field_description:payment_amazon_pay.field_payment_provider__amazon_pay_store_id
+#, fuzzy
 msgid "Store ID"
-msgstr ""
+msgstr "ID de tenda"
 
 #. module: payment_amazon_pay
 #: model:ir.model.fields,help:payment_amazon_pay.field_payment_provider__code
+#, fuzzy
 msgid "The technical code of this payment provider."
-msgstr ""
+msgstr "O código técnico deste provedor de pagamento."
 
 #. module: payment_amazon_pay
 #: model_terms:ir.ui.view,arch_db:payment_amazon_pay.view_payment_provider_form_amazon_pay
+#, fuzzy
 msgid "This provider uses Amazon Pay Checkout v2 in PayOnly mode."
-msgstr ""
+msgstr "Este provedor usa Amazon Pay Checkout v2 en modo PayOnly."
 
 #. module: payment_amazon_pay
 #: model_terms:payment.provider,auth_msg:payment_amazon_pay.payment_provider_amazon_pay
+#, fuzzy
 msgid "Your payment has been authorized."
-msgstr ""
+msgstr "O seu pagamento foi autorizado."
 
 #. module: payment_amazon_pay
 #: model_terms:payment.provider,cancel_msg:payment_amazon_pay.payment_provider_amazon_pay
+#, fuzzy
 msgid "Your payment has been cancelled."
-msgstr ""
+msgstr "O seu pagamento foi cancelado."
 
 #. module: payment_amazon_pay
 #: model_terms:payment.provider,pending_msg:payment_amazon_pay.payment_provider_amazon_pay
+#, fuzzy
 msgid ""
 "Your payment has been successfully processed but is waiting for approval."
 msgstr ""
+"O seu pagamento foi procesado con éxito pero está á espera da súa aprobación."
 
 #. module: payment_amazon_pay
 #: model_terms:payment.provider,done_msg:payment_amazon_pay.payment_provider_amazon_pay
+#, fuzzy
 msgid "Your payment has been successfully processed."
-msgstr ""
+msgstr "O seu pagamento foi procesado con éxito."
