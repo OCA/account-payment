@@ -86,7 +86,9 @@ class PaymentReturnCommon(BaseCommon):
         cls.payment_register_model = cls.env["account.payment.register"]
         payment_register = Form(
             cls.payment_register_model.with_context(
-                active_model="account.move", active_ids=cls.invoice.ids
+                active_model="account.move",
+                active_ids=cls.invoice.ids,
+                force_payment_move=True,
             )
         )
         payment_register.payment_date = "2026-06-02"
@@ -123,7 +125,9 @@ class PaymentReturnCommon(BaseCommon):
     def _pay_invoice(self, invoices, amount=None, date="2026-06-02"):
         register = Form(
             self.env["account.payment.register"].with_context(
-                active_model="account.move", active_ids=invoices.ids
+                active_model="account.move",
+                active_ids=invoices.ids,
+                force_payment_move=True,
             )
         )
         register.payment_date = date

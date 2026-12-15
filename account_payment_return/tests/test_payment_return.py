@@ -70,7 +70,8 @@ class TestPaymentReturn(PaymentReturnCommon):
         self.assertEqual(returned.state, "cancelled")
         self.assertFalse(returned.move_id)
         self.assertEqual(self.invoice.amount_residual, 0.0)
-        self.assertEqual(self.invoice.payment_state, "paid")
+        # "in_payment" when Accounting (Enterprise) is installed
+        self.assertIn(self.invoice.payment_state, ("paid", "in_payment"))
         self.assertFalse(self.invoice.returned_payment)
         self.assertTrue(self.receivable_line.reconciled)
         returned.action_draft()
