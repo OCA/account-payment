@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="payment_installment_plan_form" model="ir.ui.view">
+        <field
+            name="name"
+        >payment.installment.plan.form - account_payment_installment</field>
+        <field name="model">payment.installment.plan</field>
+        <field
+            name="inherit_id"
+            ref="payment_installment.payment_installment_plan_form"
+        />
+        <field name="arch" type="xml">
+            <field name="provider_ids" position="after">
+                <field name="journal_ids" widget="many2many_tags" />
+            </field>
+            <field name="min_installment_amount" position="after">
+                <field name="interest_account_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="action_payment_installment_plan" model="ir.actions.act_window">
+        <field name="name">Card Installment Plans</field>
+        <field name="res_model">payment.installment.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_payment_installment_plan"
+        name="Card Installment Plans"
+        parent="account.root_payment_menu"
+        action="action_payment_installment_plan"
+        sequence="30"
+    />
+</odoo>

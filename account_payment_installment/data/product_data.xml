@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="product_installment_surcharge" model="product.product">
+        <field name="name">Installment Surcharge</field>
+        <field name="default_code">INSTALLMENT</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False" />
+        <field name="purchase_ok" eval="False" />
+        <field name="list_price">0.0</field>
+        <field name="taxes_id" eval="[Command.clear()]" />
+        <field name="supplier_taxes_id" eval="[Command.clear()]" />
+    </record>
+</odoo>
