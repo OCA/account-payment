@@ -10,7 +10,7 @@ from odoo.tests.common import TransactionCase
 
 class TestAccountCheckReport(TransactionCase):
     def setUp(self):
-        super(TestAccountCheckReport, self).setUp()
+        super().setUp()
         self.journal_model = self.env["account.journal"]
         self.account_move_model = self.env["account.move"]
         self.account_move_line_model = self.env["account.move.line"]

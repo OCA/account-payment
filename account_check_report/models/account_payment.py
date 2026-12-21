@@ -68,7 +68,7 @@ class AccountPayment(models.Model):
         return []
 
     def button_open_invoices(self):
-        res = super(AccountPayment, self).button_open_invoices()
+        res = super().button_open_invoices()
         if not res.get("domain", False):
             return res
         result_domain = res.get("domain", False)
@@ -82,7 +82,7 @@ class AccountPayment(models.Model):
         Include direct refunds, those are not linked to the payments
         directly
         """
-        res = super(AccountPayment, self).button_open_bills()
+        res = super().button_open_bills()
         if not res.get("domain", False):
             return res
         result_domain = res.get("domain", False)
