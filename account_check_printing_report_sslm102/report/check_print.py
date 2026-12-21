@@ -12,4 +12,4 @@ class ReportCheckPrint(models.AbstractModel):
 
     @api.model
     def _get_report_values(self, docids, data):
-        return super(ReportCheckPrint, self)._get_report_values(docids, data)
+        return super()._get_report_values(docids, data)

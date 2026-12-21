@@ -7,7 +7,7 @@
     "summary": "Allows you to print SSLM102 lined checks.",
     "version": "15.0.1.0.2",
     "license": "AGPL-3",
-    "author": "ForgeFlow," "Odoo Community Association (OCA)",
+    "author": "ForgeFlow,Odoo Community Association (OCA)",
     "category": "Generic Modules/Accounting",
     "website": "https://github.com/OCA/account-payment",
     "depends": [
