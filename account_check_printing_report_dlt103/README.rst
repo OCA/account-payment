@@ -45,14 +45,16 @@ Installation
 ============
 
 In order to install this module you must first install also the module
-'report_paper_wkhtmltopdf_params', available in
-https://github.com/OCA/server-tools
+'report_wkhtmltopdf_param', available in
+https://github.com/OCA/reporting-engine
 
 Configuration
 =============
 
-Go to 'Settings / Users / Companies' and assign the check format
-'DLT103'.
+Go to 'Invoicing / Configuration / Settings' and, in the 'Vendor
+Payments' section, under 'Checks', set the 'Check Layout' to 'dlt103'.
+The layout can also be set on each bank journal ('Check Layout' field),
+which takes precedence over the company setting.
 
 Usage
 =====

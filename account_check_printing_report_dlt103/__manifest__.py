@@ -4,7 +4,7 @@
 
 {
     "name": "Account Check Printing Report DLT103",
-    "version": "15.0.1.0.1",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ForgeFlow,"
     "Serpent Consulting Services Pvt. Ltd.,"
