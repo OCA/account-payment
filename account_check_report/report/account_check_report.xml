@@ -13,23 +13,23 @@
                             <strong name='invoice_data_header'>
                                 <span
                                     name='partner'
-                                    t-esc="'Partner: {}'.format(o.partner_id.name)"
+                                    t-out="'Partner: {}'.format(o.partner_id.name)"
                                 />
                                 <span
                                     name='date'
                                     style="padding-right:100mm;float:right;"
-                                    t-esc="'Date: {}'.format(_format_date_to_partner_lang(o.date, o.partner_id.id))"
+                                    t-out="'Date: {}'.format(_format_date_to_partner_lang(o.date, o.partner_id.id))"
                                 />
                                 <t t-if="o.check_number">
                                     <span
                                         name='check_number'
                                         style="position:absolute; right:35mm;"
-                                        t-esc="'Check #: {}'.format(o.check_number)"
+                                        t-out="'Check #: {}'.format(o.check_number)"
                                     />
                                 </t>
                             </strong>
                             <table
-                                class="oe_mt32 table table-condensed"
+                                class="oe_mt32 table table-sm"
                                 name="invoice_details"
                             >
                                 <thead>
@@ -50,28 +50,28 @@
                                         <tr style="text-align:left;border-top: 0px;">
                                             <td style="padding-top:2mm;">
                                                 <span
-                                                    t-esc="_format_date_to_partner_lang(line[0].date, o.partner_id.id)"
+                                                    t-out="_format_date_to_partner_lang(line[0].date, o.partner_id.id)"
                                                 />
                                             </td>
                                             <td
                                                 style="max-width: 55mm;"
-                                                t-esc="line[0].display_name"
+                                                t-out="line[0].display_name"
                                             />
                                             <td>
                                                 <span
-                                                    t-esc="total_amount(o, line)"
+                                                    t-out="total_amount(o, line)"
                                                     t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
                                                 />
                                             </td>
                                             <td>
                                                 <span
-                                                    t-esc="residual_amount(o, line)"
+                                                    t-out="residual_amount(o, line)"
                                                     t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
                                                 />
                                             </td>
                                             <td>
                                                 <span
-                                                    t-esc="paid_amount(o, line)"
+                                                    t-out="paid_amount(o, line)"
                                                     t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
                                                 />
                                             </td>

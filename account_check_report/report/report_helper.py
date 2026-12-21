@@ -16,8 +16,52 @@ class ReportCheckPrint(models.AbstractModel):
         lang = self.env["res.lang"]._lang_get(lang_code)
         return date.strftime(lang.date_format)
 
+    def _get_unposted_allocation(self, payment):
+        """Amount of a payment without journal entry allocated to each of its
+        invoices, by due date, as the check stub of the core does."""
+        if payment.payment_type == "outbound":
+            invoices = payment.invoice_ids.filtered(
+                lambda move: move.is_outbound(include_receipts=True)
+            )
+        else:
+            invoices = payment.invoice_ids.filtered(
+                lambda move: move.is_inbound(include_receipts=True)
+            )
+        allocation = {}
+        remaining = payment.amount
+        for invoice in invoices.sorted(lambda move: move.invoice_date_due or move.date):
+            if payment.currency_id.is_zero(remaining):
+                break
+            amount = min(
+                remaining,
+                invoice.currency_id._convert(
+                    invoice.amount_residual,
+                    payment.currency_id,
+                    payment.company_id,
+                    payment.date,
+                ),
+            )
+            allocation[invoice] = amount
+            remaining -= amount
+        return allocation
+
+    def _get_unposted_paid_lines(self, payment):
+        res = []
+        for invoice in self._get_unposted_allocation(payment):
+            lines = invoice.line_ids.filtered(
+                lambda x: x.account_id.reconcile
+                and x.account_id == payment.destination_account_id
+                and x.partner_id == payment.partner_id
+            )
+            if lines:
+                res.append([line for line in lines])
+        return res
+
     def _get_paid_lines(self, payment):
-        rec_lines = payment.line_ids.filtered(
+        if not payment.move_id:
+            # Since 18.0, a payment may have no journal entry.
+            return self._get_unposted_paid_lines(payment)
+        rec_lines = payment.move_id.line_ids.filtered(
             lambda x: x.account_id.reconcile
             and x.account_id == payment.destination_account_id
             and x.partner_id == payment.partner_id
@@ -82,30 +126,41 @@ class ReportCheckPrint(models.AbstractModel):
                 continue
             if invoice:
                 invoices_checked.append(invoice)
-                amls_inv = amls.filtered(lambda line: line.move_id == invoice)
+                amls_inv = amls.filtered(
+                    lambda line, invoice=invoice: line.move_id == invoice
+                )
                 res.append([line for line in amls_inv])
             else:
                 res.append([aml])
         return res
 
     def _get_residual_amount(self, payment, lines):
+        if not payment.move_id:
+            invoice = lines[0].move_id
+            return invoice.currency_id._convert(
+                invoice.amount_residual,
+                payment.currency_id,
+                payment.company_id,
+                payment.date,
+            ) - self._get_unposted_allocation(payment).get(invoice, 0.0)
         amt = abs(lines[0].move_id.amount_total) - abs(
             self._get_paid_amount(payment, lines)
         )
         if amt < 0.0:
             amt *= -1
-        amt = payment.company_id.currency_id.with_context(date=payment.date).compute(
-            amt, payment.currency_id
+        amt = payment.company_id.currency_id._convert(
+            amt, payment.currency_id, payment.company_id, payment.date
         )
         return amt
 
     def _get_paid_amount_this_payment(self, payment, lines):
         "Get the paid amount for the payment at payment date"
+        if not payment.move_id:
+            return self._get_unposted_allocation(payment).get(lines[0].move_id, 0.0)
         agg_amt = 0
         for line in lines:
             amount = 0.0
             total_paid_at_date = 0.0
-            payment.mapped("reconciled_invoice_ids")
             # Considering the dates of the partial reconcile
             if line.matched_credit_ids:
                 amount = -1 * sum(
@@ -134,9 +189,9 @@ class ReportCheckPrint(models.AbstractModel):
             # In case of customer payment, we reverse the amounts
             if payment.partner_type == "customer":
                 amount *= -1
-            amount_to_show = payment.company_id.currency_id.with_context(
-                date=payment.date
-            ).compute(amount, payment.currency_id)
+            amount_to_show = payment.company_id.currency_id._convert(
+                amount, payment.currency_id, payment.company_id, payment.date
+            )
             if not float_is_zero(
                 amount_to_show, precision_rounding=payment.currency_id.rounding
             ):
@@ -170,9 +225,9 @@ class ReportCheckPrint(models.AbstractModel):
             # In case of customer payment, we reverse the amounts
             if payment.partner_type == "customer":
                 amount *= -1
-            amount_to_show = payment.company_id.currency_id.with_context(
-                date=payment.date
-            ).compute(amount, payment.currency_id)
+            amount_to_show = payment.company_id.currency_id._convert(
+                amount, payment.currency_id, payment.company_id, payment.date
+            )
             if not float_is_zero(
                 amount_to_show, precision_rounding=payment.currency_id.rounding
             ):
@@ -186,9 +241,9 @@ class ReportCheckPrint(models.AbstractModel):
             amt = line.balance
             if amt < 0.0 or line.move_id.move_type in ("in_refund", "out_refund"):
                 amt *= -1
-            amt = payment.company_id.currency_id.with_context(
-                date=payment.date
-            ).compute(amt, payment.currency_id)
+            amt = payment.company_id.currency_id._convert(
+                amt, payment.currency_id, payment.company_id, payment.date
+            )
             agg_amt += amt
         return agg_amt
 

@@ -1,280 +1,209 @@
-# 2016-2021 ForgeFlow S.L.
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+# Copyright 2023 ForgeFlow S.L. <contact@forgeflow.com>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-import time
-from functools import reduce
+from unittest.mock import patch
 
-from odoo import fields
-from odoo.tests.common import TransactionCase
+from odoo import Command, fields
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestAccountCheckReport(TransactionCase):
-    def setUp(self):
-        super().setUp()
-        self.journal_model = self.env["account.journal"]
-        self.account_move_model = self.env["account.move"]
-        self.account_move_line_model = self.env["account.move.line"]
-        self.register_payments_model = self.env["account.payment.register"]
-        self.payment_method_model = self.env["account.payment.method"]
-        self.account_account_model = self.env["account.account"]
-        self.payment_model = self.env["account.payment"]
-        self.payment_method_line_model = self.env["account.payment.method.line"]
-
-        self.partner1 = self.env.ref("base.res_partner_1")
-        self.company = self.env.ref("base.main_company")
-        self.currency_usd_id = self.env.ref("base.USD").id
-        self.currency_euro_id = self.env.ref("base.EUR").id
-        self.acc_payable_type = self.env.ref("account.data_account_type_payable")
-        self.acc_expense_type = self.env.ref("account.data_account_type_expenses")
-        self.product = self.env.ref("product.product_product_4")
-        self.payment_method_check = self.payment_method_model.search(
-            [("code", "=", "check_printing")],
-            limit=1,
-        )
-        self.action_check_report = self.env.ref(
-            "account_check_report.action_report_check_report"
-        )
-        if not self.payment_method_check:
-            self.payment_method_check = self.payment_method_model.create(
-                {
-                    "name": "Check",
-                    "code": "check_printing",
-                    "payment_type": "outbound",
-                    "check": True,
-                }
-            )
-        self.bank_journal = self.journal_model.create(
+class TestAccountCheckReport(BaseCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        cls.partner = cls.env["res.partner"].create({"name": "Check Vendor"})
+        cls.acc_payable = cls.env["account.account"].create(
             {
-                "name": "Cash Journal - Test",
-                "type": "bank",
-                "code": "bank",
-                "check_manual_sequencing": True,
-                "outbound_payment_method_line_ids": [
-                    (4, self.payment_method_check.id, None)
-                ],
+                "name": "Payable Test",
+                "code": "ACR001",
+                "account_type": "liability_payable",
+                "reconcile": True,
             }
         )
-        self.payment_method_line_check = self.payment_method_line_model.create(
-            {
-                "name": "Check",
-                "payment_method_id": self.payment_method_check.id,
-                "journal_id": self.bank_journal.id,
-            }
+        cls.acc_expense = cls.env["account.account"].create(
+            {"name": "Expense Test", "code": "ACR002", "account_type": "expense"}
         )
-        self.purchase_journal = self.journal_model.create(
+        cls.partner.property_account_payable_id = cls.acc_payable
+        cls.purchase_journal = cls.env["account.journal"].create(
             {
                 "name": "Purchase Journal - Test",
                 "type": "purchase",
-                "code": "Test",
+                "code": "ACRP",
+                "default_account_id": cls.acc_expense.id,
             }
         )
-        self.acc_payable = self._create_account(
-            "account payable test", "ACPRB1", self.acc_payable_type, True
+        cls.bank_journal = cls.env["account.journal"].create(
+            {"name": "Bank Journal - Test", "type": "bank", "code": "ACRB"}
         )
-        self.acc_expense = self._create_account(
-            "account expense test", "ACPRB2", self.acc_expense_type, False
+        check_method = cls.env.ref(
+            "account_check_printing.account_payment_method_check"
         )
-        self.partner1.property_account_payable_id = self.acc_payable
+        cls.check_method_line = (
+            cls.bank_journal.outbound_payment_method_line_ids.filtered(
+                lambda line: line.payment_method_id == check_method
+            )[:1]
+            or cls.env["account.payment.method.line"].create(
+                {
+                    "name": "Check",
+                    "payment_method_id": check_method.id,
+                    "journal_id": cls.bank_journal.id,
+                }
+            )
+        )
+        cls.bill = cls._create_bill(100.0)
+        cls.payment = cls._register_payment(cls.bill, 60.0)
+        cls.report = cls.env["report.account_check_report.check_report"]
 
-    def _create_account(self, name, code, user_type, reconcile):
-        account = self.account_account_model.create(
+    @classmethod
+    def _create_bill(cls, price, move_type="in_invoice"):
+        bill = cls.env["account.move"].create(
             {
-                "name": name,
-                "code": code,
-                "user_type_id": user_type.id,
-                "company_id": self.company.id,
-                "reconcile": reconcile,
+                "move_type": move_type,
+                "partner_id": cls.partner.id,
+                "journal_id": cls.purchase_journal.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Test line",
+                            "account_id": cls.acc_expense.id,
+                            "quantity": 1.0,
+                            "price_unit": price,
+                            "tax_ids": [Command.clear()],
+                        }
+                    )
+                ],
             }
         )
-        return account
+        bill.action_post()
+        return bill
 
-    def _create_vendor_bill(self, account):
-        partner_id = self.partner1.id
-        invoice_vals = {
-            "move_type": "in_invoice",
-            "partner_id": partner_id,
-            "invoice_date": fields.Date.context_today(self.env.user),
-            "invoice_line_ids": [
-                (
-                    0,
-                    0,
-                    {
-                        "name": "Test product",
-                        "quantity": 1,
-                        "account_id": account.id,
-                        "price_unit": 2.99,
-                        "tax_ids": [(6, 0, [])],
-                    },
-                )
-            ],
-        }
-        invoice = (
-            self.env["account.move"]
-            .with_context(default_move_type="out_invoice")
-            .create(invoice_vals)
+    @classmethod
+    def _register_payment(cls, bills, amount):
+        return (
+            cls.env["account.payment.register"]
+            .with_context(active_model="account.move", active_ids=bills.ids)
+            .create(
+                {
+                    "journal_id": cls.bank_journal.id,
+                    "payment_method_line_id": cls.check_method_line.id,
+                    "amount": amount,
+                    "group_payment": True,
+                }
+            )
+            ._create_payments()
         )
-        return invoice
 
-    def _create_payment(self, amount=1.0):
-        payment = self.payment_model.create(
+    def _create_payment(self, amount):
+        payment = self.env["account.payment"].create(
             {
                 "payment_type": "outbound",
-                "payment_method_id": self.env.ref(
-                    "account.account_payment_method_manual_in"
-                ).id,
                 "partner_type": "supplier",
-                "partner_id": self.partner1.id,
+                "partner_id": self.partner.id,
                 "amount": amount,
-                "currency_id": self.company.currency_id.id,
-                "date": time.strftime("%Y-%m-%d"),
                 "journal_id": self.bank_journal.id,
-                "company_id": self.company.id,
+                "payment_method_line_id": self.check_method_line.id,
             }
         )
         payment.action_post()
         return payment
 
-    def test_01_check_printing(self):
-        """Test if the report is printed succesfully"""
-        vendor_bill = self._create_vendor_bill(self.acc_expense)
-        vendor_bill.action_post()
-        wiz = self.register_payments_model.with_context(
-            active_ids=[vendor_bill.id], active_model="account.move"
-        ).create(
-            {
-                "journal_id": self.bank_journal.id,
-                "payment_date": fields.Date.from_string("2077-10-23"),
-                "group_payment": True,
-                "payment_method_line_id": self.payment_method_line_check.id,
-            }
-        )
-        payment = wiz._create_payments()
-        content = self.action_check_report._render_qweb_pdf(payment.id)
-        self.assertEqual(content[1], "html")
+    def _payable_line(self, move):
+        return move.line_ids.filtered(lambda line: line.account_id == self.acc_payable)
 
-    def test_02_get_invoices(self):
-        """Test if the lines shown are good (simple case)"""
-        vendor_bill = self._create_vendor_bill(self.acc_expense)
-        vendor_bill2 = self._create_vendor_bill(self.acc_expense)
-        vendor_bill.action_post()
-        vendor_bill2.action_post()
-        wiz = self.register_payments_model.with_context(
-            active_ids=[vendor_bill.id, vendor_bill2.id], active_model="account.move"
-        ).create(
-            {
-                "journal_id": self.bank_journal.id,
-                "payment_date": fields.Date.from_string("2077-10-23"),
-                "group_payment": True,
-                "payment_method_line_id": self.payment_method_line_check.id,
-            }
+    def test_paid_lines_and_amounts(self):
+        lines = self.report._get_paid_lines(self.payment)
+        self.assertEqual(lines, [[self._payable_line(self.bill)]])
+        self.assertAlmostEqual(
+            self.report._get_total_amount(self.payment, lines[0]), 100
         )
-        payment = wiz._create_payments()
-        amls = self.env["report.account_check_report.check_report"]._get_paid_lines(
-            payment
+        self.assertAlmostEqual(
+            self.report._get_residual_amount(self.payment, lines[0]), 40
         )
-        amml_list = [item[0] for item in amls]
-        self.assertIn(
-            vendor_bill.line_ids.filtered(lambda l: l.account_id == self.acc_payable),
-            amml_list,
+        self.assertAlmostEqual(
+            self.report._get_paid_amount_this_payment(self.payment, lines[0]), 60
         )
-        self.assertTrue(
-            len(
-                vendor_bill.line_ids.filtered(
-                    lambda l: l.account_id == self.acc_payable
-                )
-            )
-            > 0
-        )
-        #  Test button invoices
-        res = payment.button_open_bills()
-        self.assertTrue(vendor_bill.id in res["domain"][1][2])
 
-    def test_03_several_payments(self):
-        """check the amount is correct on partial payments
-        and the line is not repeated if several payments involved"""
-        vendor_bill = self._create_vendor_bill(self.acc_expense)
-        vendor_bill.action_post()
-        vendor_bill2 = self._create_vendor_bill(self.acc_expense)
-        vendor_bill2.action_post()
-        payment = self._create_payment(amount=1)
-        payment2 = self._create_payment(amount=4)
-        payment_ml = payment.line_ids.filtered(
-            lambda l: l.account_id == self.acc_payable
+    def test_render_report(self):
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html(
+                "account_check_report.action_report_check_report", self.payment.ids
+            )[0]
+            .decode()
         )
-        payment2_ml = payment2.line_ids.filtered(
-            lambda l: l.account_id == self.acc_payable
+        self.assertIn("Check Report", html)
+        self.assertIn(self.partner.name, html)
+        self.assertIn(self.bill.name, html)
+
+    def test_several_payments(self):
+        """The amount paid is the one of the payment, and the bill is not
+        repeated when several payments are involved."""
+        bill = self._create_bill(2.99)
+        bill2 = self._create_bill(2.99)
+        payment = self._create_payment(1.0)
+        payment2 = self._create_payment(4.0)
+        # The first bill is paid by both payments, the second one partially
+        # by the second payment.
+        (
+            self._payable_line(payment.move_id)
+            + self._payable_line(payment2.move_id)
+            + self._payable_line(bill)
+        ).reconcile()
+        (self._payable_line(payment2.move_id) + self._payable_line(bill2)).reconcile()
+        lines = self.report._get_paid_lines(payment)
+        self.assertEqual(lines, [[self._payable_line(bill)]])
+        self.assertAlmostEqual(
+            self.report._get_paid_amount_this_payment(payment, lines[0]), 1.0
         )
-        vendor_bill_ml = vendor_bill.line_ids.filtered(
-            lambda l: l.account_id == self.acc_payable
+        self.assertAlmostEqual(self.report._get_residual_amount(payment, lines[0]), 0)
+        self.assertAlmostEqual(self.report._get_total_amount(payment, lines[0]), 2.99)
+        lines = self.report._get_paid_lines(payment2)
+        self.assertEqual(
+            {group[0] for group in lines},
+            {self._payable_line(bill), self._payable_line(bill2)},
         )
-        vendor_bill2_ml = vendor_bill2.line_ids.filtered(
-            lambda l: l.account_id == self.acc_payable
-        )
-        # reconcile fully the first bill with 1st payment
-        # the rest with the 2nd payment 1 + 1.99
-        (payment_ml + payment2_ml + vendor_bill_ml).reconcile()
-        # reconcile partially the 2nd payments with the second invoice ($ 2.01 from payment)
-        (payment2_ml + vendor_bill2_ml).reconcile()
-        # PAYMENT CHECK REPORT PAYMENT 1
-        report_lines = self.env[
-            "report.account_check_report.check_report"
-        ]._get_paid_lines(payment)
-        amls_in_report = reduce(lambda x, y: x + y, report_lines)
-        aml_list = [item[0] for item in amls_in_report]
-        # check only the first bill appears
-        self.assertIn(
-            vendor_bill.line_ids.filtered(lambda l: l.account_id == self.acc_payable),
-            aml_list,
-        )
-        self.assertNotIn(
-            vendor_bill2.line_ids.filtered(lambda l: l.account_id == self.acc_payable),
-            aml_list,
-        )
-        # check the values of the line in the report
-        paid_amount = self.env[
-            "report.account_check_report.check_report"
-        ]._get_paid_amount_this_payment(payment, amls_in_report)
-        self.assertEqual(paid_amount, 1.0)
-        residual = self.env[
-            "report.account_check_report.check_report"
-        ]._get_residual_amount(payment, amls_in_report)
-        self.assertEqual(residual, 0.0)
-        total_amount = self.env[
-            "report.account_check_report.check_report"
-        ]._get_total_amount(payment, amls_in_report)
-        self.assertEqual(total_amount, 2.99)
-        # PAYMENT CHECK REPORT PAYMENT 2
-        report_lines = self.env[
-            "report.account_check_report.check_report"
-        ]._get_paid_lines(payment2)
-        amls_in_report = reduce(lambda x, y: x + y, report_lines)
-        aml_list = [item[0] for item in amls_in_report]
-        # check both bill appears
-        self.assertIn(
-            vendor_bill.line_ids.filtered(lambda l: l.account_id == self.acc_payable),
-            aml_list,
-        )
-        self.assertIn(
-            vendor_bill2.line_ids.filtered(lambda l: l.account_id == self.acc_payable),
-            aml_list,
-        )
-        # check the values of the line in the report
-        for aml in amls_in_report:
-            paid_amount = self.env[
-                "report.account_check_report.check_report"
-            ]._get_paid_amount_this_payment(payment2, aml)
-            if aml == vendor_bill_ml:
-                self.assertAlmostEqual(paid_amount, 1.99, places=2)
+        for group in lines:
+            paid = self.report._get_paid_amount_this_payment(payment2, group)
+            residual = self.report._get_residual_amount(payment2, group)
+            if group[0].move_id == bill:
+                self.assertAlmostEqual(paid, 1.99)
+                self.assertAlmostEqual(residual, 0)
             else:
-                self.assertAlmostEqual(paid_amount, 2.01, places=2)
-            residual = self.env[
-                "report.account_check_report.check_report"
-            ]._get_residual_amount(payment2, aml)
-            if aml == vendor_bill_ml:
-                self.assertEqual(residual, 0.0)
-            else:
-                self.assertAlmostEqual(residual, 0.98, places=2)
-            total_amount = self.env[
-                "report.account_check_report.check_report"
-            ]._get_total_amount(payment2, aml)
-            self.assertAlmostEqual(total_amount, 2.99, places=2)
+                self.assertAlmostEqual(paid, 2.01)
+                self.assertAlmostEqual(residual, 0.98)
+
+    def test_direct_refund(self):
+        """A refund reconciled with a paid bill is shown on the report and
+        in the bills of the payment."""
+        bill = self._create_bill(100.0)
+        refund = self._create_bill(30.0, move_type="in_refund")
+        (self._payable_line(bill) + self._payable_line(refund)).reconcile()
+        payment = self._register_payment(bill, 70.0)
+        moves = {group[0].move_id for group in self.report._get_paid_lines(payment)}
+        self.assertEqual(moves, {bill, refund})
+        self.assertEqual(payment.reconciled_bill_ids, bill + refund)
+        self.assertEqual(payment.reconciled_bills_count, 2)
+
+    def test_payment_without_move(self):
+        """Since 18.0, with the full accounting, a payment has no journal entry
+        when its payment method has no outstanding account: the bills are
+        taken from the payment."""
+        self.check_method_line.payment_account_id = False
+        bill = self._create_bill(100.0)
+        with patch.object(
+            type(self.env["account.move"]),
+            "_get_invoice_in_payment_state",
+            return_value="in_payment",
+        ):
+            payment = self._register_payment(bill, 60.0)
+        self.assertFalse(payment.move_id)
+        lines = self.report._get_paid_lines(payment)
+        self.assertEqual(lines, [[self._payable_line(bill)]])
+        self.assertAlmostEqual(self.report._get_total_amount(payment, lines[0]), 100)
+        self.assertAlmostEqual(
+            self.report._get_paid_amount_this_payment(payment, lines[0]), 60
+        )
+        self.assertAlmostEqual(self.report._get_residual_amount(payment, lines[0]), 40)

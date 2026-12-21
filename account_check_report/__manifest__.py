@@ -3,12 +3,12 @@
 
 {
     "name": "Account Check Report",
-    "version": "15.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ForgeFlow,Odoo Community Association (OCA)",
     "category": "Generic Modules/Accounting",
     "website": "https://github.com/OCA/account-payment",
-    "depends": ["account"],
+    "depends": ["account_check_printing"],
     "data": [
         "report/account_check_report.xml",
     ],
