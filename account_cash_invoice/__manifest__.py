@@ -3,7 +3,7 @@
 
 {
     "name": "Account cash invoice",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "author": "Creu Blanca,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/account-payment",
@@ -11,7 +11,7 @@
     "license": "LGPL-3",
     "depends": ["account"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/cash_pay_invoice.xml",
         "views/account_journal_dashboard_view.xml",
     ],

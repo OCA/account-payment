@@ -9,6 +9,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestSessionPayInvoice(BaseCommon):
+    _test_user_groups = ("base.group_user", "account.group_account_user")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -101,12 +103,16 @@ class TestSessionPayInvoice(BaseCommon):
             self.assertEqual(in_invoice.journal_id, self.journal)
         invoice_out_obj.browse(out_invoice.id).action_pay_invoice()
         inv_lines = self.invoice_in.line_ids.filtered(
-            lambda line: line.account_id.account_type
-            in ("asset_receivable", "liability_payable")
+            lambda line: (
+                line.account_id.account_type
+                in ("asset_receivable", "liability_payable")
+            )
         )
         inv_lines |= self.invoice_out.line_ids.filtered(
-            lambda line: line.account_id.account_type
-            in ("asset_receivable", "liability_payable")
+            lambda line: (
+                line.account_id.account_type
+                in ("asset_receivable", "liability_payable")
+            )
         )
         self.assertEqual(self.invoice_out.amount_residual, 0.0)
         self.assertEqual(self.invoice_in.amount_residual, 0.0)

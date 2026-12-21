@@ -60,7 +60,7 @@ class CashPayInvoice(models.TransientModel):
             ("vendor", "Vendor"),
         ],
     )
-    invoice_domain = fields.Binary(compute="_compute_invoice_domain")
+    invoice_domain = fields.Json(compute="_compute_invoice_domain")
 
     @api.depends("company_id", "currency_id", "invoice_type")
     def _compute_invoice_domain(self):
@@ -101,17 +101,21 @@ class CashPayInvoice(models.TransientModel):
         lines_to_reconcile = (
             new_statement_line.invoice_id.line_ids | new_statement_line.move_id.line_ids
         ).filtered(
-            lambda line: line.account_id.account_type
-            in ("asset_receivable", "liability_payable")
-            and not line.reconciled
+            lambda line: (
+                line.account_id.account_type
+                in ("asset_receivable", "liability_payable")
+                and not line.reconciled
+            )
         )
         lines_to_reconcile.reconcile()
 
     def _prepare_statement_line_vals(self):
         counterpart_move_line = self.invoice_id.line_ids.filtered(
-            lambda line: line.account_id.account_type
-            in ("asset_receivable", "liability_payable")
-            and not line.reconciled
+            lambda line: (
+                line.account_id.account_type
+                in ("asset_receivable", "liability_payable")
+                and not line.reconciled
+            )
         )
         statement_line_vals = {
             "date": fields.Date.context_today(self),
@@ -119,7 +123,6 @@ class CashPayInvoice(models.TransientModel):
             "amount": self.amount,
             "payment_ref": self.name,
             "invoice_id": self.invoice_id.id,
-            "ref": self.invoice_id.name,
             "partner_id": self.invoice_id.partner_id.id,
             "counterpart_account_id": counterpart_move_line.account_id.id,
         }

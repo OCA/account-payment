@@ -5,7 +5,10 @@
         <field name="model">account.journal</field>
         <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view" />
         <field name="arch" type="xml">
-            <xpath expr="//div[@name='kanban_manage_new']" position="inside">
+            <xpath
+                expr="//div[@id='bank_and_cash_container']//div[@name='kanban_manage_new']"
+                position="inside"
+            >
                 <div>
                     <a
                         role="menuitem"

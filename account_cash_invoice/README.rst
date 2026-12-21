@@ -21,13 +21,13 @@ Account cash invoice
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--payment-lightgray.png?logo=github
-    :target: https://github.com/OCA/account-payment/tree/18.0/account_cash_invoice
+    :target: https://github.com/OCA/account-payment/tree/20.0/account_cash_invoice
     :alt: OCA/account-payment
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/account-payment-18-0/account-payment-18-0-account_cash_invoice
+    :target: https://translation.odoo-community.org/projects/account-payment-20-0/account-payment-20-0-account_cash_invoice
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/account-payment&target_branch=18.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/account-payment&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -56,10 +56,10 @@ Usage
 Known issues / Roadmap
 ======================
 
-- Cannot pay invoices in a different currency than that defined in the
-  journal associated to the payment method used to pay/collect payment.
-- Cannot select a specific journal item on invoice with some lines (i.e.
-  when use Payment terms)
+-  Cannot pay invoices in a different currency than that defined in the
+   journal associated to the payment method used to pay/collect payment.
+-  Cannot select a specific journal item on invoice with some lines
+   (i.e. when use Payment terms)
 
 Bug Tracker
 ===========
@@ -67,7 +67,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/account-payment/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/account-payment/issues/new?body=module:%20account_cash_invoice%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/account-payment/issues/new?body=module:%20account_cash_invoice%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -82,21 +82,21 @@ Authors
 Contributors
 ------------
 
-- Enric Tobella <etobella@creublanca.es>
+-  Enric Tobella <etobella@creublanca.es>
 
-- Jordi Ballester <jordi.ballester@eficent.com>
+-  Jordi Ballester <jordi.ballester@eficent.com>
 
-- Jaime Arroyo <jaime.arroyo@creublanca.es>
+-  Jaime Arroyo <jaime.arroyo@creublanca.es>
 
-- Manuel Alejandro <buzondemam@gmail.com>
+-  Manuel Alejandro <buzondemam@gmail.com>
 
-- `Tecnativa <https://www.tecnativa.com>`__:
+-  `Tecnativa <https://www.tecnativa.com>`__:
 
-     - Carlos Lopez
+      -  Carlos Lopez
 
-- `Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>`__
+-  `Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>`__
 
-  - Bhavesh Heliconia
+   -  Bhavesh Heliconia
 
 Maintainers
 -----------
@@ -111,6 +111,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/account-payment <https://github.com/OCA/account-payment/tree/18.0/account_cash_invoice>`_ project on GitHub.
+This module is part of the `OCA/account-payment <https://github.com/OCA/account-payment/tree/20.0/account_cash_invoice>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

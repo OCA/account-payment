@@ -39,13 +39,13 @@
                         type="object"
                         class="btn-primary"
                     />
-                    <button special="cancel" string="Cancel" class="btn-default" />
+                    <button special="cancel" string="Cancel" class="btn-secondary" />
                 </footer>
             </form>
         </field>
     </record>
 
-    <record model="ir.actions.act_window" id="action_cash_pay_invoice_from_statement">
+    <record id="action_cash_pay_invoice_from_statement" model="ir.actions.act_window">
         <field name="name">Pay invoice</field>
         <field name="res_model">cash.pay.invoice</field>
         <field name="view_mode">form</field>
