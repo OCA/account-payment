@@ -25,14 +25,17 @@ class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
     @api.model
-    def _prepare_reconciliation_amls(self, values_list, shadowed_aml_values=None):
+    def _prepare_reconciliation_plan(
+        self, plan, amls_values_map, shadowed_aml_values=None
+    ):
         am_model = self.env["account.move"]
         aml_model = self.env["account.move.line"]
-        partials = super()._prepare_reconciliation_amls(
-            values_list=values_list, shadowed_aml_values=shadowed_aml_values
+        partials = super()._prepare_reconciliation_plan(
+            plan, amls_values_map, shadowed_aml_values=shadowed_aml_values
         )
-        if self.env.context.get("paid_amount", 0.0):
-            total_paid = self.env.context.get("paid_amount", 0.0)
+        paid_amount = self.env.context.get("paid_amount", 0.0)
+        if paid_amount:
+            total_paid = paid_amount
             current_am = am_model.browse(self.env.context.get("move_id"))
             current_aml = aml_model.browse(self.env.context.get("line_id"))
             decimal_places = current_am.company_id.currency_id.decimal_places
@@ -43,7 +46,7 @@ class AccountMoveLine(models.Model):
                     current_am.company_id,
                     current_aml.date,
                 )
-            for partial in partials[0]:
+            for index, partial in enumerate(partials):
                 partial_values = partial.get("partial_values")
                 debit_line = self.browse(partial_values.get("debit_move_id"))
                 credit_line = self.browse(partial_values.get("credit_move_id"))
@@ -88,5 +91,7 @@ class AccountMoveLine(models.Model):
                     )
                 total_paid -= to_apply
                 if float_compare(total_paid, 0.0, precision_digits=decimal_places) <= 0:
+                    if paid_amount > 0:
+                        return partials[: index + 1]
                     break
         return partials
