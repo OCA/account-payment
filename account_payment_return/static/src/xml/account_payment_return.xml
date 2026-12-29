@@ -12,18 +12,18 @@
             <attribute name="title">Payment Info</attribute>
         </xpath>
 
-        <xpath
-            expr="//i[hasclass('o_payment_label')]/t[@t-if='line.is_refund']"
-            position="attributes"
-        >
-            <attribute name="t-if" />
-            <attribute name="t-elif">line.is_refund</attribute>
+        <!-- Keep the t-if="line.is_refund" node of the core label untouched:
+             other modules (for example l10n_account_withholding_tax) extend it
+             with an xpath, and turning it into a t-elif breaks them when this
+             module loads first. -->
+        <xpath expr="//i[hasclass('o_payment_label')]" position="attributes">
+            <attribute name="t-if">!line.returned</attribute>
         </xpath>
-        <xpath
-            expr="//i[hasclass('o_payment_label')]/t[@t-elif='line.is_refund']"
-            position="before"
-        >
-            <t t-if="line.returned">Returned on </t>
+        <xpath expr="//i[hasclass('o_payment_label')]" position="after">
+            <i
+                t-else=""
+                class="o_field_widget text-start o_payment_label"
+            >Returned on <t t-out="line.formattedDate" /></i>
         </xpath>
     </t>
 
